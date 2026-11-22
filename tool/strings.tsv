@@ -1,0 +1,320 @@
+# APPRO app texts. One per line: key<TAB>English<TAB>Gujarati. Keep {words} in braces the same in both. Run: python3 tool/gen_l10n.py
+# Login and general
+appName	APPRO	APPRO
+tagline	STOCK AND JOB TRACKER	માલ અને કામનો હિસાબ
+signIn	Sign in	લૉગિન કરો
+signOut	Sign out	લૉગઆઉટ કરો
+mobileLabel	Mobile number	મોબાઇલ નંબર
+mobileHint	10-digit number	10 આંકડાનો નંબર
+pinLabel	PIN	પિન
+pinHint	4-digit PIN	4 આંકડાનો પિન
+forgotPin	Forgot your PIN? Ask the owner.	પિન ભૂલી ગયા? માલિકને પૂછો.
+showPin	Show PIN	પિન બતાવો
+hidePin	Hide PIN	પિન છુપાવો
+demoTitle	Sample data	નમૂનાનો ડેટા
+demoBody	Try the app with these logins. Changes are lost when the app closes.	આ લૉગિનથી એપ અજમાવો. એપ બંધ થતાં ફેરફારો જતા રહેશે.
+demoOwner	Owner	માલિક
+demoUse	Use the login of {name}	{name}નું લૉગિન વાપરો
+switchLanguage	Change language	ભાષા બદલો
+menu	Menu	મેનુ
+back	Back	પાછા
+cancel	Cancel	રદ કરો
+save	Save	સેવ કરો
+done	Done	બરાબર
+delete	Delete	કાઢી નાખો
+change	Change	બદલો
+optional	Optional	મરજિયાત
+decrease	Decrease	ઘટાડો
+increase	Increase	વધારો
+today	Today	આજે
+yesterday	Yesterday	ગઈકાલે
+todayAt	Today, {time}	આજે, {time}
+yesterdayAt	Yesterday, {time}	ગઈકાલે, {time}
+pcs	{count} pcs	{count} નંગ
+hello	Hello, {name}	નમસ્તે, {name}
+# Errors
+errWrongLogin	Mobile number or PIN is wrong.	મોબાઇલ નંબર અથવા પિન ખોટો છે.
+errLoginOff	This login is turned off. Ask the owner.	આ લૉગિન બંધ છે. માલિકને પૂછો.
+errMobile	Enter a 10-digit mobile number.	10 આંકડાનો મોબાઇલ નંબર લખો.
+errPin	Enter a 4-digit PIN.	4 આંકડાનો પિન લખો.
+errMobileInUse	Another login already uses this mobile number.	આ મોબાઇલ નંબર બીજા લૉગિનમાં વપરાય છે.
+errName	Enter a name.	નામ લખો.
+errQuantity	Enter a number above 0.	0 થી વધુ સંખ્યા લખો.
+errTooMany	Only {count} pcs are left to hand in.	ફક્ત {count} નંગ જમા કરવાના બાકી છે.
+errJobClosed	This job is already closed.	આ કામ પૂરું થઈ ગયું છે.
+errHandInDone	This hand-in was already handled.	આ જમા પર પહેલેથી નિર્ણય થઈ ગયો છે.
+errWaitingFirst	First confirm the waiting hand-in, or mark it not received.	પહેલાં બાકી રહેલી જમા મંજૂર કરો, અથવા મળ્યા નથી એમ નોંધો.
+errProductLimit	You can have up to {max} products. Turn one off to add another.	વધુમાં વધુ {max} પ્રોડક્ટ રાખી શકાય. નવી ઉમેરવા એક બંધ કરો.
+errNotFound	This item no longer exists.	આ વસ્તુ હવે નથી.
+errNoPermission	Your login can't do this.	તમારા લૉગિનથી આ થઈ શકે નહીં.
+errNetwork	No internet. Try again when you're online.	ઇન્ટરનેટ નથી. ઓનલાઇન થાઓ ત્યારે ફરી પ્રયાસ કરો.
+errUnknown	Something went wrong. Try again.	કંઈક ખોટું થયું. ફરી પ્રયાસ કરો.
+errAmount	Enter an amount above ₹0.	₹0 થી વધુ રકમ લખો.
+# Admin: home
+needsOk	NEEDS YOUR OK	તમારી મંજૂરી બાકી
+handedInTitle	{name} handed in {count} pcs	{name}: {count} નંગ જમા કર્યા
+handedInSub	{product} · {good} good, {damaged} damaged	{product} · {good} સારા, {damaged} ખરાબ
+withWorkers	With workers	કારીગરો પાસે
+pendingPcs	{count} pcs pending	{count} નંગ બાકી
+jobLine	Job #{number} · {product}	કામ નં. {number} · {product}
+issuedCount	{count} issued	{count} આપ્યા
+returnedOf	{returned} of {total} returned	{total} માંથી {returned} જમા
+nothingWithWorkers	No pieces are with workers right now.	અત્યારે કારીગરો પાસે કોઈ નંગ બાકી નથી.
+canMakeTitle	Can make from stock	સ્ટોકમાંથી બની શકે
+allProducts	All products	બધી પ્રોડક્ટ
+outOfStockNamed	{material} is out of stock	{material} સ્ટોકમાં નથી
+noRecipe	No recipe yet	હજુ રેસિપી નથી
+noProductsYet	Add your products to see how many you can make.	કેટલું બની શકે તે જોવા તમારી પ્રોડક્ટ ઉમેરો.
+addPurchase	Add purchase	ખરીદી ઉમેરો
+issueJob	Issue job	કામ આપો
+navHome	Home	હોમ
+navStock	Stock	સ્ટોક
+navProducts	Products	પ્રોડક્ટ
+navWorkers	Workers	કારીગરો
+# Admin: stock
+stockTitle	Stock	સ્ટોક
+materialsCount	{count} materials	{count} માલ
+materialsHeading	Materials	માલ
+kindRaw	Raw material	કાચો માલ
+kindVendor	Vendor part	બહારથી લીધેલો પાર્ટ
+usedIn	used in {products}	{products} માં વપરાય
+notUsed	not used in a product yet	હજુ કોઈ પ્રોડક્ટમાં વપરાતો નથી
+outOfStockWarn	Out of stock: {products} can't be made	સ્ટોક ખતમ: {products} બની શકે નહીં
+belowZeroWarn	Below zero: add the purchase that's missing	શૂન્યથી ઓછો: રહી ગયેલી ખરીદી ઉમેરો
+addMaterial	Add a new material	નવો માલ ઉમેરો
+recentPurchases	Recent purchases	તાજેતરની ખરીદી
+noPurchases	No purchases yet.	હજુ કોઈ ખરીદી નથી.
+noMaterials	Add the raw materials and parts you buy.	તમે ખરીદો છો તે કાચો માલ અને પાર્ટ ઉમેરો.
+openingStock	Opening stock	શરૂઆતનો સ્ટોક
+# Admin: purchase
+purchaseTitle	Add purchase	ખરીદી ઉમેરો
+whatBought	What did you buy?	શું ખરીદ્યું?
+howMany	How many?	કેટલું?
+dateLabel	Date	તારીખ
+vendorLabel	Vendor	વેપારી
+totalPrice	Total price paid	કુલ ચૂકવેલ કિંમત
+afterSaving	After saving	સેવ કર્યા પછી
+inStockLabel	{material} in stock	{material} સ્ટોકમાં
+youCanMakeLabel	{product} you can make	{product} બની શકે
+savePurchase	Save purchase	ખરીદી સેવ કરો
+purchaseSaved	Purchase saved.	ખરીદી સેવ થઈ.
+purchaseDetails	Purchase	ખરીદી
+priceLabel	Price	કિંમત
+deletePurchase	Delete purchase	ખરીદી કાઢી નાખો
+deletePurchaseQ	Delete this purchase?	આ ખરીદી કાઢી નાખવી છે?
+stockChange	{material} stock goes from {before} to {after}.	{material} નો સ્ટોક {before} થી {after} થશે.
+purchaseDeleted	Purchase deleted.	ખરીદી કાઢી નાખી.
+needMaterialFirst	Add a material first.	પહેલાં માલ ઉમેરો.
+# Admin: material form
+materialNew	New material	નવો માલ
+materialEdit	Edit material	માલ બદલો
+nameLabel	Name	નામ
+nameGuLabel	Name in Gujarati	ગુજરાતીમાં નામ
+nameGuHelp	People who use the app in Gujarati see this name.	ગુજરાતીમાં એપ વાપરનારને આ નામ દેખાશે.
+typeLabel	Type	પ્રકાર
+unitLabel	Counted in	શેમાં ગણાય
+unitKgName	kg	kg
+unitSheetName	sheets	શીટ
+unitPieceName	pieces	નંગ
+unitLocked	The unit can't change after saving, because recipes use it.	સેવ કર્યા પછી એકમ બદલાશે નહીં, કારણ કે રેસિપી તેના પર આધારિત છે.
+stockNow	Stock you have now	હાલ તમારી પાસેનો સ્ટોક
+stockNowHelp	Saved as an opening purchase. Leave 0 if you have none.	શરૂઆતની ખરીદી તરીકે સેવ થશે. ન હોય તો 0 રાખો.
+saveMaterial	Save material	માલ સેવ કરો
+materialSaved	Material saved.	માલ સેવ થયો.
+# Admin: products
+productsTitle	Products	પ્રોડક્ટ
+productsCount	{count} of {max}	{max} માંથી {count}
+productsHint	Tap a product to set how many pieces each material makes.	દરેક માલમાંથી કેટલા નંગ બને તે સેટ કરવા પ્રોડક્ટ પર ટૅપ કરો.
+runsOutFirst	Runs out first: {material}	પહેલાં ખૂટશે: {material}
+noneLeft	{material} (none left)	{material} (બિલકુલ નથી)
+canMakeShort	can make	બની શકે
+addProduct	Add product	પ્રોડક્ટ ઉમેરો
+productOff	Off	બંધ
+offProducts	Turned off	બંધ કરેલી
+# Admin: recipe
+productNew	New product	નવી પ્રોડક્ટ
+recipeAndYield	Recipe and yield	રેસિપી અને ઉત્પાદન
+recipeHint	Change a number and the total updates.	આંકડો બદલો એટલે કુલ અપડેટ થશે.
+inStockShort	In stock: {qty}	સ્ટોક: {qty}
+piecesFromOne	Pieces from 1 {unit}	1 {unit} માંથી નંગ
+neededForOne	Needed for 1 piece	1 નંગ માટે જોઈએ
+lineUnused	Not counted while this is 0	0 હોય ત્યાં સુધી ગણાશે નહીં
+runsOutFirstBadge	Runs out first	પહેલાં ખૂટશે
+addMaterialToProduct	Add a material to this product	આ પ્રોડક્ટમાં માલ ઉમેરો
+removeMaterial	Remove {material}	{material} કાઢો
+canMakeToday	You can make with today's stock	આજના સ્ટોકમાંથી બની શકે
+saveProduct	Save product	પ્રોડક્ટ સેવ કરો
+productActive	Show this product	આ પ્રોડક્ટ બતાવો
+productActiveHelp	Turned-off products are hidden from jobs and counts.	બંધ કરેલી પ્રોડક્ટ કામ અને ગણતરીમાં દેખાશે નહીં.
+pickMaterial	Choose a material	માલ પસંદ કરો
+allMaterialsUsed	All materials are already in this recipe.	બધો માલ આ રેસિપીમાં છે.
+recipeEmpty	Add the materials this product uses.	આ પ્રોડક્ટમાં વપરાતો માલ ઉમેરો.
+productSaved	Product saved.	પ્રોડક્ટ સેવ થઈ.
+# Admin: workers
+workersTitle	Workers	કારીગરો
+workersCount	{count} workers	{count} કારીગર
+pendingAllWorkers	Pending with all workers	બધા કારીગરો પાસે બાકી
+payOwed	Pay owed: {amount}	ચૂકવવાના બાકી: {amount}
+waitingForOk	{count} waiting for your OK	{count} તમારી મંજૂરી માટે
+openJobsCount	{count} open jobs	{count} ચાલુ કામ
+issuedOn	issued {date}	આપ્યું {date}
+nothingReturned	nothing returned yet	હજુ કંઈ જમા નથી
+noOpenJobs	No open jobs	કોઈ ચાલુ કામ નથી
+addWorker	Add worker	કારીગર ઉમેરો
+noWorkers	No workers yet. Add one to give them a login.	હજુ કોઈ કારીગર નથી. લૉગિન આપવા કારીગર ઉમેરો.
+loginOff	Login off	લૉગિન બંધ
+# Admin: worker form
+addWorkerTitle	Add worker	કારીગર ઉમેરો
+editWorkerTitle	Edit worker	કારીગરની વિગત બદલો
+pinHelp	4 digits. Tell the worker this PIN to sign in.	4 આંકડા. લૉગિન માટે કારીગરને આ પિન આપો.
+appLanguage	App language	એપની ભાષા
+payPerPiece	Pay per piece	નંગ દીઠ મજૂરી
+ratesHelp	Only you see these. You can change them any time.	આ ફક્ત તમે જોઈ શકો. ગમે ત્યારે બદલી શકો.
+workerPrivacy	Workers see only their own jobs, in pieces. They can't see your stock, prices, pay or other workers.	કારીગરો ફક્ત પોતાના કામ નંગમાં જોઈ શકે. તમારો સ્ટોક, કિંમતો, મજૂરી કે બીજા કારીગરો તેમને દેખાતા નથી.
+createLogin	Create login	લૉગિન બનાવો
+loginCreatedTitle	Login created	લૉગિન બની ગયું
+loginCreatedBody	Give {name} these details to sign in:	{name}ને લૉગિન માટે આ વિગત આપો:
+copyDetails	Copy	કૉપી કરો
+copied	Copied	કૉપી થયું
+loginDetailsText	APPRO login. Mobile: {mobile} PIN: {pin}	APPRO લૉગિન. મોબાઇલ: {mobile} પિન: {pin}
+loginOn	Login on	લૉગિન ચાલુ
+loginOnHelp	Turn off to stop this worker signing in. Their jobs stay.	બંધ કરવાથી કારીગર લૉગિન કરી શકશે નહીં. તેમના કામ રહેશે.
+workerSaved	Saved.	સેવ થયું.
+ratesNoProducts	Add products first to set pay rates.	મજૂરીના ભાવ માટે પહેલાં પ્રોડક્ટ ઉમેરો.
+# Admin: one worker
+tabJobs	Jobs	કામ
+tabPay	Pay	મજૂરી
+onlyYou	Only you can see this	આ ફક્ત તમે જોઈ શકો
+owedTo	Owed to {name}	{name}ને ચૂકવવાના બાકી
+earnedMinusPaid	Earned {earned} − paid {paid}	મજૂરી {earned} − ચૂકવેલ {paid}
+earnedHeading	Earned	થયેલી મજૂરી
+paidHeading	Paid	ચૂકવેલ
+paymentLabel	Payment	ચુકવણી
+noPayEntries	Nothing earned yet.	હજુ કોઈ મજૂરી થઈ નથી.
+noPayments	No payments yet.	હજુ કોઈ ચુકવણી નથી.
+recordPayment	Record payment	ચુકવણી નોંધો
+amountPaid	Amount paid	ચૂકવેલ રકમ
+noteLabel	Note	નોંધ
+savePayment	Save payment	ચુકવણી સેવ કરો
+paymentSaved	Payment saved. {name} is owed {amount} now.	ચુકવણી સેવ થઈ. હવે {name}ને {amount} ચૂકવવાના બાકી.
+ratesHeading	{name}'s rates	{name}ના ભાવ
+ratesSub	₹ per piece · new jobs start with these	નંગ દીઠ ₹ · નવા કામમાં આ ભાવ આવશે
+saveRates	Save rates	ભાવ સેવ કરો
+ratesSaved	Rates saved.	ભાવ સેવ થયા.
+noRate	not set	નક્કી નથી
+payLineGood	{count} good × {rate}	{count} સારા × {rate}
+payLinePcs	{count} pcs × {rate}	{count} નંગ × {rate}
+damagedNotPaid	{count} damaged, not paid	{count} ખરાબ, મજૂરી નહીં
+damagedPaidNote	includes {count} damaged	{count} ખરાબ સહિત
+resetPin	Reset PIN	પિન બદલો
+newPin	New PIN	નવો પિન
+pinChanged	PIN changed. Tell {name} the new PIN.	પિન બદલાયો. {name}ને નવો પિન કહો.
+editDetails	Edit details	વિગત બદલો
+jobsOpen	Open jobs	ચાલુ કામ
+jobsDone	Completed jobs	પૂરા થયેલા કામ
+noJobsYet	No jobs yet.	હજુ કોઈ કામ નથી.
+mobileShown	Mobile {mobile}	મોબાઇલ {mobile}
+payTitle	{name} · Pay	{name} · મજૂરી
+# Admin: issue job
+issueJobTitle	Issue job	કામ આપો
+workerLabel	Worker	કારીગર
+productLabel	Product	પ્રોડક્ટ
+productCanMake	{product} (can make {count})	{product} ({count} બની શકે)
+piecesToMake	Pieces to make	બનાવવાના નંગ
+notEnoughStock	Stock is enough for only {count} pcs of {product}.	સ્ટોકમાંથી {product} ફક્ત {count} નંગ બની શકે.
+workerPayPerPiece	{name}'s pay per piece	{name}ની નંગ દીઠ મજૂરી
+payForJob	{count} pcs = {amount} for this job	{count} નંગ = આ કામના {amount}
+materialToSend	Material to send	મોકલવાનો માલ
+workedOutFrom	Worked out from the {product} recipe. You can change it.	{product} ની રેસિપી પરથી ગણ્યું. તમે બદલી શકો.
+noRecipeWarn	This product has no recipe yet, so no material is counted.	આ પ્રોડક્ટની રેસિપી નથી, એટલે કોઈ માલ ગણાશે નહીં.
+afterIssuing	After issuing	કામ આપ્યા પછી
+stillMake	{product} you can still make	{product} હજુ બની શકે
+issueButton	Issue {count} pcs to {name}	{name}ને {count} નંગનું કામ આપો
+stockShortTitle	Stock looks short	સ્ટોક ઓછો લાગે છે
+stockShortBody	Some material will go below zero. Issue the job anyway?	અમુક માલ શૂન્યથી નીચે જશે. છતાં કામ આપવું છે?
+issueAnyway	Issue anyway	છતાં આપો
+jobIssued	Job #{number} issued to {name}.	{name}ને કામ નં. {number} આપ્યું.
+needWorkerFirst	Add a worker first.	પહેલાં કારીગર ઉમેરો.
+needProductFirst	Add a product first.	પહેલાં પ્રોડક્ટ ઉમેરો.
+notEnough	not enough	પૂરતું નથી
+# Admin: one job
+jobSub	Job #{number} · {product} · issued {date}	કામ નં. {number} · {product} · આપ્યું {date}
+issuedLabel	Issued	આપ્યા
+returnedLabel	Returned	જમા
+pendingLabel	Pending	બાકી
+checkThenConfirm	{when}. Check, then confirm.	{when}. ગણીને મંજૂર કરો.
+goodWord	good	સારા
+damagedWord	damaged	ખરાબ
+confirmCounts	Confirm {good} good, {damaged} damaged	{good} સારા, {damaged} ખરાબ મંજૂર કરો
+changeCount	Change count	સંખ્યા બદલો
+notReceived	Not received	મળ્યા નથી
+notReceivedQ	Mark as not received?	મળ્યા નથી એમ નોંધવું છે?
+notReceivedBody	These {count} pcs won't count. {name} can hand them in again.	આ {count} નંગ ગણાશે નહીં. {name} ફરી જમા કરી શકે.
+confirmedBanner	Confirmed: {good} good, {damaged} damaged	મંજૂર: {good} સારા, {damaged} ખરાબ
+workerNowShows	{name}'s app now shows {count} pending.	હવે {name}ની એપમાં {count} બાકી દેખાય છે.
+thisJob	This job	આ કામ
+closeByHand	Close job by hand	કામ હાથે પૂરું કરો
+closeQ	Close job #{number}?	કામ નં. {number} પૂરું કરવું છે?
+closeBody	{returned} of {total} pcs came back. The other {missing} will stop showing as pending.	{total} માંથી {returned} નંગ પાછા આવ્યા. બાકીના {missing} હવે બાકીમાં દેખાશે નહીં.
+closeJob	Close job	કામ પૂરું કરો
+jobClosed	Job closed.	કામ પૂરું થયું.
+recordReceived	Record pieces received	મળેલા નંગ નોંધો
+recordReceivedHelp	For pieces brought to you directly. They count as confirmed.	સીધા તમને આપેલા નંગ માટે. મંજૂર તરીકે ગણાશે.
+saveReceived	Save pieces	નંગ સેવ કરો
+statusWaiting	Waiting	મંજૂરી બાકી
+statusConfirmed	Confirmed	મંજૂર
+statusRejected	Not received	મળ્યા નથી
+historyReturned	Returned {good} good, {damaged} damaged	{good} સારા, {damaged} ખરાબ જમા
+historyIssued	Issued {count} pcs at {rate} a piece	નંગ દીઠ {rate}ના ભાવે {count} નંગ આપ્યા
+historyIssuedPlain	Issued {count} pcs	{count} નંગ આપ્યા
+sentList	sent {list}	મોકલ્યું: {list}
+closedByHandLine	Closed by hand with {returned} of {total} returned	{total} માંથી {returned} જમા સાથે હાથે પૂરું કર્યું
+closedLine	All {total} returned	બધા {total} જમા
+doneChip	Done	પૂરું
+payOnlyYou	PAY · ONLY YOU SEE THIS	મજૂરી · ફક્ત તમે જોઈ શકો
+payDamagedToo	Pay for the {count} damaged pieces too	{count} ખરાબ નંગની મજૂરી પણ આપો
+addedOnConfirm	Added to {name}'s pay when you confirm.	મંજૂર કરશો ત્યારે {name}ની મજૂરીમાં ઉમેરાશે.
+addedNowOwed	Added. {name} is now owed {amount}.	ઉમેરાયું. હવે {name}ને {amount} ચૂકવવાના બાકી.
+seePay	See {name}'s pay	{name}ની મજૂરી જુઓ
+earnedOnJob	Earned on this job	આ કામની મજૂરી
+rateForJob	Rate for this job: {rate} a piece	આ કામનો ભાવ: નંગ દીઠ {rate}
+noRateForJob	No pay rate set for this job	આ કામ માટે ભાવ નક્કી નથી
+countChanged	Handed in as {good} good, {damaged} damaged	{good} સારા, {damaged} ખરાબ તરીકે જમા કર્યા હતા
+enteredByOwner	entered by you	તમે નોંધ્યું
+jobNotFound	This job no longer exists.	આ કામ હવે નથી.
+# Worker: home
+pendingWithYou	Pending with you	તમારી પાસે બાકી
+openJobsHeading	Open jobs	ચાલુ કામ
+completedJobs	Completed jobs	પૂરા થયેલા કામ
+receivedOn	Received {date}	મળ્યું {date}
+toMakeLabel	To make	બનાવવાના
+materialReceived	Material received	મળેલ માલ
+historyHeading	History	હિસાબ
+handInButton	Hand in finished pieces	તૈયાર નંગ જમા કરો
+handInRest	Hand in the remaining {count} pcs	બાકીના {count} નંગ જમા કરો
+waitingOwner	Waiting for owner's OK	માલિકની મંજૂરી બાકી
+ownerConfirmedBanner	Owner confirmed {count} pcs	માલિકે {count} નંગ મંજૂર કર્યા
+ownerRejectedBanner	Owner did not receive {count} pcs	માલિકને {count} નંગ મળ્યા નથી
+jobReceivedEntry	Got the job for {count} pcs	{count} નંગનું કામ મળ્યું
+noJobsWorker	No jobs right now. The owner will add one.	અત્યારે કોઈ કામ નથી. માલિક કામ આપશે.
+allHandedIn	All pieces handed in. Waiting for the owner's OK.	બધા નંગ જમા થઈ ગયા. માલિકની મંજૂરી બાકી.
+ownerCounted	Owner counted {good} good, {damaged} damaged	માલિકે {good} સારા, {damaged} ખરાબ ગણ્યા
+closedByOwner	Closed by the owner	માલિકે પૂરું કર્યું
+# Worker: hand in
+handInTitle	Hand in finished pieces	તૈયાર નંગ જમા કરો
+goodQuestion	How many good pieces are ready?	કેટલા સારા નંગ તૈયાર થયા?
+allCount	All {count}	બધા {count}
+damagedQuestion	Damaged pieces (if any)	ખરાબ નંગ (હોય તો)
+remainingAfter	After this, still pending: {count} pcs	જમા પછી બાકી રહેશે: {count} નંગ
+ownerWillCount	The owner will count and confirm.	માલિક નંગ ગણીને મંજૂર કરશે.
+sendToOwner	Send to owner	માલિકને મોકલો
+sentTitle	{count} pcs sent	{count} નંગ મોકલ્યા
+sentCounts	{good} good · {damaged} damaged	{good} સારા · {damaged} ખરાબ
+sentNote	Your count updates once the owner confirms.	માલિક મંજૂર કરે પછી તમારો હિસાબ અપડેટ થશે.
+backToJobs	Back to my jobs	મારા કામ પર પાછા જાઓ
+# Units
+unitKg	kg	kg
+unitSheet	sheet	શીટ
+unitSheets	sheets	શીટ
+unitPc	pc	નંગ
+unitPcs	pcs	નંગ

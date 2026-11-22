@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same as AppColors in lib/ui/theme.dart. -->
+    <color name="brand_rust">#973B10</color>
+    <color name="brand_cream">#FAF6EF</color>
+    <color name="ic_launcher_background">#973B10</color>
+</resources>
