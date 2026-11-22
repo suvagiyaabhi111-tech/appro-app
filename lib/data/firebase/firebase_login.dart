@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -13,6 +15,10 @@ import 'schema.dart';
 abstract class AuthBackend {
   /// The account signed in on this phone, kept from earlier, or null.
   String? get currentUid;
+
+  /// [currentUid] once the sign-in kept from last time has loaded. On the web
+  /// it loads a moment after the app starts.
+  Future<String?> savedUid();
 
   /// Signs in and returns the account id. Throws [AppException].
   Future<String> signIn(String email, String password);
@@ -48,18 +54,34 @@ AppException authError(FirebaseAuthException e) {
   return const AppException(AppError.unknown);
 }
 
+/// Where the Firebase emulators run in checks (see `emulatorBuild` in main.dart).
+const emulatorHost = '127.0.0.1';
+
 class FirebaseAuthBackend implements AuthBackend {
-  FirebaseAuthBackend(this.auth, this.options);
+  FirebaseAuthBackend(this.auth, this.options, {this.useEmulator = false});
 
   final FirebaseAuth auth;
 
   /// Used to start a second Firebase connection for creating workers' accounts.
   final FirebaseOptions options;
 
+  /// Sign-in accounts live in the Auth emulator ([emulatorHost]), for checks.
+  final bool useEmulator;
+
   FirebaseApp? _accountsApp;
 
   @override
   String? get currentUid => auth.currentUser?.uid;
+
+  @override
+  Future<String?> savedUid() async {
+    try {
+      final user = await auth.authStateChanges().first.timeout(const Duration(seconds: 10));
+      return user?.uid;
+    } on TimeoutException {
+      return auth.currentUser?.uid;
+    }
+  }
 
   @override
   Future<String> signIn(String email, String password) async {
@@ -106,11 +128,14 @@ class FirebaseAuthBackend implements AuthBackend {
     final existing = _accountsApp;
     if (existing != null) return existing;
     const name = 'appro-accounts';
+    FirebaseApp app;
     try {
-      return _accountsApp = Firebase.app(name);
+      app = Firebase.app(name);
     } on FirebaseException {
-      return _accountsApp = await Firebase.initializeApp(name: name, options: options);
+      app = await Firebase.initializeApp(name: name, options: options);
+      if (useEmulator) await FirebaseAuth.instanceFor(app: app).useAuthEmulator(emulatorHost, 9099);
     }
+    return _accountsApp = app;
   }
 
   @override
@@ -162,7 +187,7 @@ class FirebaseLogin extends AuthService {
   /// Checks the sign-in kept from last time. Call once when the app opens.
   Future<void> start() async {
     try {
-      final uid = backend.currentUid;
+      final uid = await backend.savedUid();
       if (uid != null) {
         try {
           await _enter(uid);

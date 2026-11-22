@@ -56,6 +56,10 @@ jobs:
       - name: Test
         run: flutter test
 
+      # The web version is for testing on an iPhone; keep it building.
+      - name: Build web version
+        run: flutter build web --release --no-web-resources-cdn --base-href /appro-test-web/
+
       - name: Build test APK
         run: flutter build apk --release --build-number=${{ github.run_number }}
 

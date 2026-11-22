@@ -45,6 +45,24 @@ console open **Firestore Database > Data > config**, delete the `owner`
 document, then set up the owner again in the app (straight away, because until
 then anyone with the app could). Workers and records stay as they are.
 
+### Web version (for testing)
+
+The final app is for Android. For testing on an iPhone or a computer, the same
+app runs in a browser at <https://suvagiyaabhi111-tech.github.io/appro-test-web/>,
+with the same records and logins. In Safari, tap **Share > Add to Home Screen**
+to open it like an app.
+
+To publish a new web version, build it and push the contents of `build/web`
+(with an empty `.nojekyll` file) to the `main` branch of the public repository
+`suvagiyaabhi111-tech/appro-test-web`, which GitHub Pages serves:
+
+```sh
+flutter build web --release --no-web-resources-cdn --base-href /appro-test-web/
+```
+
+The web version serves its own copy of the Firebase JS SDK from
+`web/firebasejs/` (see the README there).
+
 ### Try-out build
 
 `flutter run --dart-define=APPRO_DEMO=true` runs the app on made-up sample
@@ -82,6 +100,11 @@ flutter run               # needs an Android phone or emulator
 
 cd tool/rules-test && npm ci && npm test   # checks firestore.rules; needs Java 21
 ```
+
+`--dart-define=APPRO_EMULATOR=true` makes a build that uses the Firebase
+emulators on the same computer (`npx firebase emulators:start --only auth,firestore
+--project appro-c2352 --config ../../firebase.json` from `tool/rules-test`),
+for checking sign-in and setup without touching the real records.
 
 Where things are:
 

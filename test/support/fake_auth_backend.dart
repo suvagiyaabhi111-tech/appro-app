@@ -19,6 +19,9 @@ class FakeAuthBackend implements AuthBackend {
   @override
   String? currentUid;
 
+  @override
+  Future<String?> savedUid() async => currentUid;
+
   /// Adds an account with a known id, e.g. for a seeded user.
   void addAccount(String email, String password, String uid) => accounts[email] = (password: password, uid: uid);
 
