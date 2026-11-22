@@ -25,8 +25,10 @@ published by pushing `build/web` (plus `.nojekyll`) to the public repo
 `--dart-define=APPRO_EMULATOR=true` to drive the app against local Firebase
 emulators (Playwright works; semantics are on in that build).
 
-Cloud sessions have no Android SDK, so APKs are built only by
-`.github/workflows/build.yml`, which publishes the `test-build` pre-release.
+Cloud sessions have no Android SDK, so APKs and the Google Play app bundle
+are built only by `.github/workflows/build.yml`, which publishes the
+`test-build` pre-release (APK, every build) and the `play-bundle` pre-release
+(app bundle, builds from `main`). README.md, "Google Play", has the details.
 
 ## Rules
 
@@ -45,6 +47,13 @@ Cloud sessions have no Android SDK, so APKs are built only by
   collections. Rules are not deployed automatically: after changing
   `firestore.rules`, tell the owner to paste it again (Firestore Database > Rules > Publish).
 - Both `MemoryRepository` and `FirestoreRepository` must pass `test/repository_contract_test.dart`.
+- The sample logins in `lib/data/demo_data.dart` are Google Play's review logins: in the real
+  app they open the sample data (`ApproRoot` in `lib/app.dart`) when no real account has them.
+- `web/privacy.html` and `web/delete-account.html` (English and Gujarati) must stay true to what
+  the app stores and who sees it. When that changes, update both pages and tell the owner to
+  update Play's Data safety answers.
+- Every upload to Google Play needs a higher version code (CI uses the run number); change
+  `version` in `pubspec.yaml` for a new version name.
 - Free plan: 50k reads a day. No listener may grow with history; old records load
   only while a screen is open (`watch(RepoFocus)`). Keep write batches small
   (the rules look up `config/owner` for each write, and a batch may make 20 lookups).

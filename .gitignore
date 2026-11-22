@@ -50,8 +50,9 @@ app.*.map.json
 # Made by `flutter gen-l10n` from lib/l10n/*.arb
 /lib/l10n/app_localizations*.dart
 
-# Design screenshots made by tool/screenshots
+# Design screenshots made by tool/screenshots (store/screenshots/ is kept)
 /tool/screenshots/shots/
+/tool/screenshots/play/
 
 # Built apps
 *.apk

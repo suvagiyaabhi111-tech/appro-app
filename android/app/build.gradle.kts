@@ -30,9 +30,12 @@ android {
     }
 
     signingConfigs {
-        // Test builds are signed with this key, kept in the repository on purpose,
-        // so a newer test APK installs over the older one without uninstalling.
-        // It is NOT the Play Store upload key, which must never be committed.
+        // Test APKs are signed with this key, kept in the private repository on
+        // purpose, so a newer test APK installs over the older one without
+        // uninstalling. It is also the Google Play upload key for the app bundle:
+        // uploading still needs the owner's Play Console login, and Google signs
+        // the app that phones get with its own key (Play App Signing). To use a
+        // separate secret upload key instead, see README.md, "Google Play".
         create("test") {
             storeFile = file("test-signing.jks")
             storeType = "PKCS12"

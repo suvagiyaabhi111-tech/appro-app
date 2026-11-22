@@ -1,4 +1,5 @@
 import '../logic/calculations.dart';
+import '../logic/format.dart';
 import '../models/models.dart';
 import 'memory_repository.dart';
 
@@ -17,6 +18,17 @@ const demoLogins = [
   DemoLogin('suresh', '9800000003', '3333'),
   DemoLogin('mahesh', '9800000004', '4444'),
 ];
+
+/// The sample login with this mobile number and PIN, if there is one. In the
+/// real app these logins open the sample data (for Google Play's reviewers),
+/// but only when no real account has them.
+DemoLogin? sampleLoginFor(String mobile, String pin) {
+  final normal = normaliseMobile(mobile);
+  for (final login in demoLogins) {
+    if (login.mobile == normal && login.pin == pin) return login;
+  }
+  return null;
+}
 
 /// A repository filled with the same sample numbers as the mockups:
 /// 15 kg raw material, 400 Part A, no Part B; sizes S, M, L, XL; three

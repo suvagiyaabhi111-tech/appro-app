@@ -38,6 +38,6 @@ Future<void> main() async {
   final backend = FirebaseAuthBackend(FirebaseAuth.instance, options, useEmulator: emulatorBuild);
   final repo = FirestoreRepository(db, createLogin: backend.createLogin);
   final login = FirebaseLogin(db: db, backend: backend, repo: repo);
-  runApp(ApproApp(repo: repo, auth: login));
+  runApp(ApproRoot(repo: repo, auth: login));
   await login.start();
 }

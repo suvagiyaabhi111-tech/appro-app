@@ -73,6 +73,18 @@
   "@menu": {
     "description": "Login and general"
   },
+  "privacyPolicy": "Privacy policy",
+  "@privacyPolicy": {
+    "description": "Login and general"
+  },
+  "deleteAccount": "Delete my account",
+  "@deleteAccount": {
+    "description": "Login and general"
+  },
+  "linkFailed": "Couldn't open the page. Check the internet and try again.",
+  "@linkFailed": {
+    "description": "Login and general"
+  },
   "back": "Back",
   "@back": {
     "description": "Login and general"

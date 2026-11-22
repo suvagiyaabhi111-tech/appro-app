@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../logic/calculations.dart';
 import '../../logic/format.dart';
 import '../../models/models.dart';
+import '../account_menu.dart';
 import '../scope.dart';
 import '../theme.dart';
 import '../view_helpers.dart';
@@ -50,25 +51,7 @@ class WorkerHome extends StatelessWidget {
             tooltip: t.switchLanguage,
             onPressed: () => runAction(context, () => repo.setLanguage(user.id, lang == AppLanguage.gu ? AppLanguage.en : AppLanguage.gu)),
           ),
-          PopupMenuButton<String>(
-            tooltip: t.menu,
-            icon: const Icon(Icons.more_vert, color: Colors.white),
-            onSelected: (value) {
-              if (value == 'signout') context.auth.signOut();
-            },
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                value: 'signout',
-                child: Row(
-                  children: [
-                    const Icon(Icons.logout, color: AppColors.muted),
-                    const SizedBox(width: 12),
-                    Text(t.signOut),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          const AccountMenu(),
         ],
       ),
       body: ListView(
@@ -76,7 +59,12 @@ class WorkerHome extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 8, bottom: 4),
-            child: Text(t.hello(user.label(lang)), style: Theme.of(context).textTheme.titleLarge),
+            child: Row(
+              children: [
+                Expanded(child: Text(t.hello(user.label(lang)), style: Theme.of(context).textTheme.titleLarge)),
+                if (context.demo) StatusChip(t.demoTitle, color: AppColors.rustDark, background: AppColors.goldSoft),
+              ],
+            ),
           ),
           for (final h in recent.take(2)) ...[
             const SizedBox(height: 8),

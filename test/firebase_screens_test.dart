@@ -8,8 +8,11 @@ import 'package:appro/data/firebase/firebase_login.dart';
 import 'package:appro/data/firebase/firestore_repository.dart';
 import 'package:appro/data/firebase/schema.dart';
 import 'package:appro/l10n/app_localizations.dart';
+import 'package:appro/logic/links.dart';
 import 'package:appro/models/models.dart';
+import 'package:appro/ui/admin/admin_shell.dart';
 import 'package:appro/ui/login_screen.dart';
+import 'package:appro/ui/scope.dart';
 import 'package:appro/ui/setup_screen.dart';
 import 'package:appro/ui/widgets.dart';
 import 'package:appro/ui/worker/worker_home.dart';
@@ -18,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_auth_backend.dart';
+import 'support/fake_url_launcher.dart';
 import 'support/firestore_seed.dart';
 
 final fixedNow = DateTime(2026, 11, 23, 16, 10);
@@ -41,7 +45,7 @@ Future<RealApp> pumpRealApp(WidgetTester tester, FakeFirebaseFirestore db, FakeA
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   final app = RealApp(db, backend);
-  await tester.pumpWidget(ApproApp(repo: app.repo, auth: app.login, initialLanguage: lang));
+  await tester.pumpWidget(ApproRoot(repo: app.repo, auth: app.login, initialLanguage: lang));
   await tester.pump();
   expect(find.byType(StartScreen), findsOneWidget);
   await app.login.start();
@@ -98,5 +102,82 @@ void main() {
       expect(find.text(t.loginEnded), findsOneWidget);
       expect(app.login.currentUser, isNull);
     });
+
+    testWidgets("Google's review login (${lang.name}) opens the sample data and never touches the real records", (tester) async {
+      final db = FakeFirebaseFirestore();
+      await seedFirestore(db, demoRepository(clock: () => fixedNow));
+      final before = db.dump();
+      final app = await pumpRealApp(tester, db, FakeAuthBackend(), lang);
+      expect(find.byType(LoginScreen), findsOneWidget);
+
+      await signInWith(tester, t, '98000 00001', '111111');
+      expect(find.byType(AdminShell), findsOneWidget);
+      expect(find.text(t.demoTitle), findsOneWidget);
+      expect(AppScope.of(tester.element(find.byType(AdminShell))).demo, isTrue);
+      expect(app.login.currentUser, isNull);
+
+      // A change in the sample data stays on this phone.
+      final scope = AppScope.of(tester.element(find.byType(AdminShell)));
+      await scope.repo.addPurchase(materialId: 'partB', quantity: 300, date: fixedNow);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert).hitTestable().first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.signOut));
+      await tester.pumpAndSettle();
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.text(t.signIn), findsOneWidget);
+      expect(find.text(t.demoBody), findsNothing);
+      expect(AppScope.of(tester.element(find.byType(LoginScreen))).demo, isFalse);
+      expect(db.dump(), before);
+    });
+
+    testWidgets('a real account (${lang.name}) with a sample mobile number and PIN still opens the real records', (tester) async {
+      final db = FakeFirebaseFirestore();
+      final backend = FakeAuthBackend();
+      await seedFirestore(db, demoRepository(clock: () => fixedNow));
+      final ramesh = demoLogins.firstWhere((l) => l.userId == 'ramesh');
+      backend.addAccount(loginEmail(ramesh.mobile, ramesh.pin), loginPassword(ramesh.mobile, ramesh.pin), seededUid('ramesh'));
+      final app = await pumpRealApp(tester, db, backend, lang);
+
+      await signInWith(tester, t, ramesh.mobile, ramesh.pin);
+      expect(find.byType(WorkerHome), findsOneWidget);
+      expect(app.login.currentUser?.id, 'ramesh');
+      expect(AppScope.of(tester.element(find.byType(WorkerHome))).demo, isFalse);
+    });
+
+    testWidgets('the privacy policy and the account deletion page open in the browser (${lang.name})', (tester) async {
+      final launcher = FakeUrlLauncher.install();
+      await pumpRealApp(tester, FakeFirebaseFirestore(), FakeAuthBackend(), lang);
+      await tester.ensureVisible(find.text(t.privacyPolicy));
+      await tester.tap(find.text(t.privacyPolicy));
+      await tester.pumpAndSettle();
+      expect(launcher.opened, ['$privacyPolicyUrl#${lang.code}']);
+
+      // Once signed in, both are in the header menu.
+      await signInWith(tester, t, '9800000001', '111111');
+      Future<void> fromMenu(String item) async {
+        await tester.tap(find.byIcon(Icons.more_vert).hitTestable().first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(item));
+        await tester.pumpAndSettle();
+      }
+
+      await fromMenu(t.deleteAccount);
+      await fromMenu(t.privacyPolicy);
+      expect(launcher.opened, ['$privacyPolicyUrl#${lang.code}', '$deleteAccountUrl#${lang.code}', '$privacyPolicyUrl#${lang.code}']);
+
+      launcher.works = false;
+      await fromMenu(t.privacyPolicy);
+      expect(find.text(t.linkFailed), findsOneWidget);
+    });
   }
+}
+
+Future<void> signInWith(WidgetTester tester, L10n t, String mobile, String pin) async {
+  final fields = find.descendant(of: find.byType(LoginScreen), matching: find.byType(TextField));
+  await tester.enterText(fields.at(0), mobile);
+  await tester.enterText(fields.at(1), pin);
+  await tester.tap(find.text(t.signIn));
+  await tester.pumpAndSettle();
 }

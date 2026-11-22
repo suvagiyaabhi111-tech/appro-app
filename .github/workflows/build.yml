@@ -1,7 +1,8 @@
-# Checks the app and the Firestore security rules, and builds a test APK on
-# every push and pull request. The newest APK is published as the "test-build"
-# pre-release, so it can be downloaded on a phone from the repository's
-# Releases page.
+# Checks the app and the Firestore security rules, and builds a test APK and
+# a Google Play app bundle on every push and pull request. The newest APK is
+# published as the "test-build" pre-release, so it can be downloaded on a
+# phone from the repository's Releases page. The app bundle from main is
+# published as the "play-bundle" pre-release, for uploading to Play Console.
 name: Build
 
 on:
@@ -63,13 +64,22 @@ jobs:
       - name: Build test APK
         run: flutter build apk --release --build-number=${{ github.run_number }}
 
-      - name: Name the APK
-        run: cp build/app/outputs/flutter-apk/app-release.apk APPRO-test.apk
+      # The same app as an app bundle, the format Google Play takes. The run
+      # number is its version code, which must grow with every upload to Play.
+      - name: Build app bundle for Google Play
+        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+
+      - name: Name the files
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk APPRO-test.apk
+          cp build/app/outputs/bundle/release/app-release.aab APPRO-play.aab
 
       - uses: actions/upload-artifact@v4
         with:
           name: APPRO-test-${{ github.run_number }}
-          path: APPRO-test.apk
+          path: |
+            APPRO-test.apk
+            APPRO-play.aab
           retention-days: 30
 
   rules:
@@ -139,3 +149,25 @@ jobs:
             --target "$SHA" \
             --title "APPRO test build ${RUN}" \
             --notes-file notes.md
+
+      # Only the main version goes to Google Play, so only main replaces this.
+      - name: Replace the play-bundle pre-release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.run_number }}
+        run: |
+          cat > play-notes.md <<NOTES
+          App bundle for Google Play, version code ${RUN}, from \`main\` (commit ${GITHUB_SHA:0:7}).
+
+          **To send it to Google Play:** download **APPRO-play.aab** below, then in Play Console open
+          **Test and release**, pick the track (for example **Closed testing**), **Create new release**, and upload the file.
+          Phones can't install this file directly; for a phone, use the **test-build** release.
+          NOTES
+          gh release delete play-bundle --yes --cleanup-tag || true
+          gh release create play-bundle APPRO-play.aab \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "APPRO for Google Play (code ${RUN})" \
+            --notes-file play-notes.md

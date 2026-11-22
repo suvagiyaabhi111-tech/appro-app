@@ -47,6 +47,15 @@ Future<void> signIn(WidgetTester tester, Harness h, String mobile, String pin, {
   await tester.pumpAndSettle();
 }
 
+/// Opens the ⋮ menu (privacy policy, delete account, sign out) and closes it.
+Future<void> openHeaderMenu(WidgetTester tester) async {
+  await tester.tap(find.byIcon(Icons.more_vert).hitTestable().first);
+  await tester.pumpAndSettle();
+  expect(find.byType(PopupMenuItem<String>), findsNWidgets(3));
+  tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+  await tester.pumpAndSettle();
+}
+
 Future<void> open(WidgetTester tester, Widget screen) async {
   tester.state<NavigatorState>(find.byType(Navigator).first).push(MaterialPageRoute(builder: (_) => screen));
   await tester.pumpAndSettle();
@@ -198,6 +207,7 @@ void main() {
           await tester.pumpAndSettle();
 
           await signIn(tester, h, '9800000001', '111111', lang: lang);
+          await openHeaderMenu(tester);
           for (final tab in [Icons.inventory_2_outlined, Icons.category_outlined, Icons.groups_outlined, Icons.home_outlined]) {
             await tester.tap(find.byIcon(tab));
             await tester.pumpAndSettle();
@@ -225,6 +235,7 @@ void main() {
           await h.auth.signOut();
           await tester.pumpAndSettle();
           await signIn(tester, h, '9800000003', '3333', lang: lang);
+          await openHeaderMenu(tester);
           await open(tester, const HandInScreen(jobId: 'j11'));
         });
       }
