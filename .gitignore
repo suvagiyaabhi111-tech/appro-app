@@ -56,3 +56,6 @@ app.*.map.json
 # Built apps
 *.apk
 *.aab
+
+# Rules test (tool/rules-test)
+node_modules/

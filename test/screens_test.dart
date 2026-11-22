@@ -9,6 +9,7 @@ import 'package:appro/ui/admin/product_screen.dart';
 import 'package:appro/ui/admin/purchase_screen.dart';
 import 'package:appro/ui/admin/worker_form_screen.dart';
 import 'package:appro/ui/admin/worker_screen.dart';
+import 'package:appro/ui/setup_screen.dart';
 import 'package:appro/ui/worker/hand_in_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -62,7 +63,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Mobile number or PIN is wrong.'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField).at(1), '1111');
+    await tester.enterText(find.byType(TextField).at(1), '111111');
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
     expect(h.auth.currentUser?.id, 'owner');
@@ -83,7 +84,7 @@ void main() {
 
   testWidgets('owner confirms 88 good + 2 damaged: 10 pending, owed ₹1,256', (tester) async {
     final h = await pumpApp(tester, size: const Size(360, 1400));
-    await signIn(tester, h, '9800000001', '1111');
+    await signIn(tester, h, '9800000001', '111111');
     await tester.tap(find.text('Ramesh handed in 90 pcs'));
     await tester.pumpAndSettle();
 
@@ -102,7 +103,7 @@ void main() {
 
   testWidgets('owner can pay damaged pieces with the tick box', (tester) async {
     final h = await pumpApp(tester, size: const Size(360, 1400));
-    await signIn(tester, h, '9800000001', '1111');
+    await signIn(tester, h, '9800000001', '111111');
     await open(tester, const JobScreen(jobId: 'j12'));
     await tester.tap(find.text('Pay for the 2 damaged pieces too'));
     await tester.pumpAndSettle();
@@ -161,7 +162,7 @@ void main() {
 
   testWidgets('owner issues a job: stock drops and the worker sees it', (tester) async {
     final h = await pumpApp(tester, size: const Size(360, 1600));
-    await signIn(tester, h, '9800000001', '1111');
+    await signIn(tester, h, '9800000001', '111111');
     await open(tester, const IssueJobScreen(workerId: 'suresh', productId: 'S'));
     expect(find.text('Issue 100 pcs to Suresh'), findsOneWidget);
     expect(find.text('100 pcs = ₹1,100 for this job'), findsOneWidget);
@@ -175,7 +176,7 @@ void main() {
 
   testWidgets('owner adds a purchase and Size XL can be made again', (tester) async {
     final h = await pumpApp(tester, size: const Size(360, 1400));
-    await signIn(tester, h, '9800000001', '1111');
+    await signIn(tester, h, '9800000001', '111111');
     await open(tester, const PurchaseScreen(materialId: 'partB'));
     await tester.enterText(find.byType(TextField).first, '300');
     await tester.pumpAndSettle();
@@ -190,10 +191,13 @@ void main() {
       for (final scale in [1.0, 1.3]) {
         testWidgets('${lang.name}, text ×$scale', (tester) async {
           final h = await pumpApp(tester, lang: lang, size: const Size(360, 2400), textScale: scale);
-          // Sign-in screen with sample logins.
+          // Sign-in screen with sample logins, and the owner's first-use setup.
           expect(find.byType(TextField), findsNWidgets(2));
+          await open(tester, const SetupScreen());
+          tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+          await tester.pumpAndSettle();
 
-          await signIn(tester, h, '9800000001', '1111', lang: lang);
+          await signIn(tester, h, '9800000001', '111111', lang: lang);
           for (final tab in [Icons.inventory_2_outlined, Icons.category_outlined, Icons.groups_outlined, Icons.home_outlined]) {
             await tester.tap(find.byIcon(tab));
             await tester.pumpAndSettle();

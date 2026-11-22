@@ -56,6 +56,13 @@ extension AppContext on BuildContext {
   }
 
   AuthService get auth => AppScope.of(this).auth;
+
+  /// The sign-in service, and rebuild this widget when it changes.
+  AuthService get watchAuth {
+    dependOnInheritedWidgetOfExactType<AuthListener>();
+    return AppScope.of(this).auth;
+  }
+
   LanguageController get language => AppScope.of(this).language;
   bool get demo => AppScope.of(this).demo;
   L10n get t => L10n.of(this);
@@ -98,9 +105,57 @@ String errorText(L10n t, Object error) {
       return t.errNoPermission;
     case AppError.network:
       return t.errNetwork;
+    case AppError.tooManyTries:
+      return t.errTooManyTries;
+    case AppError.setupDone:
+      return t.errSetupDone;
+    case AppError.pinMismatch:
+      return t.errPinMismatch;
+    case AppError.databaseLocked:
+      return t.errDatabaseLocked;
     case AppError.unknown:
       return t.errUnknown;
   }
+}
+
+/// Keeps a screen's extra detail loaded while the screen is open (see [RepoFocus]).
+class RepoFocusScope extends StatefulWidget {
+  const RepoFocusScope({super.key, required this.focus, required this.child});
+
+  final RepoFocus focus;
+  final Widget child;
+
+  @override
+  State<RepoFocusScope> createState() => _RepoFocusScopeState();
+}
+
+class _RepoFocusScopeState extends State<RepoFocusScope> {
+  late AppRepository _repo;
+
+  @override
+  void initState() {
+    super.initState();
+    _repo = AppScope.of(context).repo;
+    _repo.watch(widget.focus);
+  }
+
+  @override
+  void didUpdateWidget(RepoFocusScope oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.focus != widget.focus) {
+      _repo.unwatch(oldWidget.focus);
+      _repo.watch(widget.focus);
+    }
+  }
+
+  @override
+  void dispose() {
+    _repo.unwatch(widget.focus);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 void showMessage(BuildContext context, String message) {

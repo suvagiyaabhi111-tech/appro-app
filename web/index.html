@@ -41,6 +41,19 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <!-- The Firebase JS SDK, served with the app (see firebasejs/README.md).
+       The app starts once it has loaded. -->
+  <script type="module">
+    import * as core from './firebasejs/firebase-app.js';
+    import * as auth from './firebasejs/firebase-auth.js';
+    import * as firestore from './firebasejs/firebase-firestore-pipelines.js';
+    window.firebase_core = core;
+    window.firebase_auth = auth;
+    window.firebase_firestore = firestore;
+    const start = document.createElement('script');
+    start.src = 'flutter_bootstrap.js';
+    start.async = true;
+    document.body.appendChild(start);
+  </script>
 </body>
 </html>

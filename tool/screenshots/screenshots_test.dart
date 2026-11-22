@@ -64,7 +64,7 @@ void main() {
   testWidgets('owner screens', (tester) async {
     await start(tester, lang: AppLanguage.gu);
     await shot('01-login-gu');
-    await auth.signIn(mobile: '9800000001', pin: '1111');
+    await auth.signIn(mobile: '9800000001', pin: '111111');
     await tester.pumpAndSettle();
     await shot('02-owner-home');
     await tester.tap(find.byIcon(Icons.inventory_2_outlined));

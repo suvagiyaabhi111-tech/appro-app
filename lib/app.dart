@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'data/repository.dart';
@@ -7,6 +9,7 @@ import 'ui/admin/admin_shell.dart';
 import 'ui/login_screen.dart';
 import 'ui/scope.dart';
 import 'ui/theme.dart';
+import 'ui/widgets.dart';
 import 'ui/worker/worker_home.dart';
 
 class ApproApp extends StatefulWidget {
@@ -27,6 +30,8 @@ class ApproApp extends StatefulWidget {
 
 class _ApproAppState extends State<ApproApp> {
   late final LanguageController _language = LanguageController(widget.initialLanguage);
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+  StreamSubscription<AppException>? _laterErrors;
   String? _userId;
   AppLanguage? _userLanguage;
 
@@ -35,6 +40,14 @@ class _ApproAppState extends State<ApproApp> {
     super.initState();
     widget.auth.addListener(_followUser);
     _followUser();
+    _laterErrors = widget.repo.laterErrors.listen(_showLaterError);
+  }
+
+  /// A change made without internet was refused once it reached the server.
+  void _showLaterError(AppException error) {
+    final context = _messenger.currentContext;
+    if (context == null) return;
+    _messenger.currentState?.showSnackBar(SnackBar(content: Text(L10n.of(context).saveFailedLater)));
   }
 
   /// Shows the app in the signed-in person's own language, and follows it
@@ -55,6 +68,7 @@ class _ApproAppState extends State<ApproApp> {
 
   @override
   void dispose() {
+    _laterErrors?.cancel();
     widget.auth.removeListener(_followUser);
     _language.dispose();
     super.dispose();
@@ -75,6 +89,7 @@ class _ApproAppState extends State<ApproApp> {
             valueListenable: _language,
             builder: (context, lang, _) => MaterialApp(
               title: 'APPRO',
+              scaffoldMessengerKey: _messenger,
               debugShowCheckedModeBanner: false,
               theme: buildTheme(),
               locale: Locale(lang.code),
@@ -95,8 +110,11 @@ class _Root extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.currentUser;
+    final auth = context.watchAuth;
+    final user = auth.currentUser;
+    if (auth.starting) return const StartScreen();
     if (user == null) return const LoginScreen();
+    if (context.repo.loading) return const StartScreen();
     if (user.isAdmin) return AdminShell(key: ValueKey('admin-${user.id}'));
     return WorkerHome(key: ValueKey('worker-${user.id}'));
   }

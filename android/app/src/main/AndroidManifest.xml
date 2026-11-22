@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sign-in and shared data (Firebase). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="APPRO"
         android:name="${applicationName}"

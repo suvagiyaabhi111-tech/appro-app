@@ -7,7 +7,7 @@ signOut	Sign out	લૉગઆઉટ કરો
 mobileLabel	Mobile number	મોબાઇલ નંબર
 mobileHint	10-digit number	10 આંકડાનો નંબર
 pinLabel	PIN	પિન
-pinHint	4-digit PIN	4 આંકડાનો પિન
+pinHint	Your PIN	તમારો પિન
 forgotPin	Forgot your PIN? Ask the owner.	પિન ભૂલી ગયા? માલિકને પૂછો.
 showPin	Show PIN	પિન બતાવો
 hidePin	Hide PIN	પિન છુપાવો
@@ -32,11 +32,27 @@ todayAt	Today, {time}	આજે, {time}
 yesterdayAt	Yesterday, {time}	ગઈકાલે, {time}
 pcs	{count} pcs	{count} નંગ
 hello	Hello, {name}	નમસ્તે, {name}
+loadingData	Loading…	લોડ થાય છે…
+setupLink	First time? Set up the owner's login	પહેલી વાર? માલિકનું લૉગિન બનાવો
+setupTitle	Set up APPRO	APPRO શરૂ કરો
+setupIntro	Create the owner's login. You will add workers and their logins from your phone afterwards.	માલિકનું લૉગિન બનાવો. કારીગરો અને તેમના લૉગિન પછી તમારા ફોનમાંથી ઉમેરશો.
+ownerPinLabel	Your PIN (6 digits)	તમારો પિન (6 આંકડા)
+ownerPinHelp	Your login shows money, so its PIN has 6 digits. Keep it to yourself.	તમારા લૉગિનમાં પૈસાની વિગત છે, તેથી પિન 6 આંકડાનો છે. કોઈને આપશો નહીં.
+pinAgainLabel	PIN again	પિન ફરીથી
+setupCreate	Create my login	મારું લૉગિન બનાવો
+loginEnded	Your login was changed or turned off. Ask the owner.	તમારું લૉગિન બદલાયું છે અથવા બંધ છે. માલિકને પૂછો.
+saveFailedLater	A change could not be saved. Check it and try again.	એક ફેરફાર સેવ થયો નથી. તપાસીને ફરી પ્રયાસ કરો.
 # Errors
 errWrongLogin	Mobile number or PIN is wrong.	મોબાઇલ નંબર અથવા પિન ખોટો છે.
 errLoginOff	This login is turned off. Ask the owner.	આ લૉગિન બંધ છે. માલિકને પૂછો.
 errMobile	Enter a 10-digit mobile number.	10 આંકડાનો મોબાઇલ નંબર લખો.
 errPin	Enter a 4-digit PIN.	4 આંકડાનો પિન લખો.
+errLoginPin	Enter your PIN: 4 digits, or 6 for the owner.	તમારો પિન લખો: 4 આંકડા, માલિક માટે 6.
+errOwnerPin	Enter a 6-digit PIN.	6 આંકડાનો પિન લખો.
+errPinMismatch	The two PINs are not the same.	બંને પિન સરખા નથી.
+errTooManyTries	Too many tries. Wait a few minutes, then try again.	ઘણા પ્રયાસ થયા. થોડી મિનિટ રાહ જોઈને ફરી પ્રયાસ કરો.
+errSetupDone	The owner's login already exists. Sign in instead.	માલિકનું લૉગિન પહેલેથી બનેલું છે. લૉગિન કરો.
+errDatabaseLocked	The database isn't open yet. In Firebase, paste the security rules and press Publish, then try again.	ડેટાબેઝ હજી ખુલ્યો નથી. Firebase માં સુરક્ષા નિયમો (rules) પેસ્ટ કરીને Publish દબાવો, પછી ફરી પ્રયાસ કરો.
 errMobileInUse	Another login already uses this mobile number.	આ મોબાઇલ નંબર બીજા લૉગિનમાં વપરાય છે.
 errName	Enter a name.	નામ લખો.
 errQuantity	Enter a number above 0.	0 થી વધુ સંખ્યા લખો.
@@ -180,6 +196,8 @@ loginDetailsText	APPRO login. Mobile: {mobile} PIN: {pin}	APPRO લૉગિન.
 loginOn	Login on	લૉગિન ચાલુ
 loginOnHelp	Turn off to stop this worker signing in. Their jobs stay.	બંધ કરવાથી કારીગર લૉગિન કરી શકશે નહીં. તેમના કામ રહેશે.
 workerSaved	Saved.	સેવ થયું.
+mobileNewPin	A new mobile number gets a new PIN. You will see it after saving.	નવા મોબાઇલ નંબર માટે નવો પિન બનશે. સેવ કર્યા પછી દેખાશે.
+newLoginTitle	New login details	નવા લૉગિનની વિગત
 ratesNoProducts	Add products first to set pay rates.	મજૂરીના ભાવ માટે પહેલાં પ્રોડક્ટ ઉમેરો.
 # Admin: one worker
 tabJobs	Jobs	કામ

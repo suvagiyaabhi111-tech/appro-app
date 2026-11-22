@@ -174,6 +174,9 @@ class MemoryRepository extends AppRepository {
   }
 
   @override
+  PaySummary payOf(String workerId) => paySummary(workerId, _payEntries, _payments);
+
+  @override
   List<Payment> get payments {
     final list = List.of(_payments);
     list.sort((a, b) {
@@ -376,12 +379,17 @@ class MemoryRepository extends AppRepository {
     required String mobile,
     required AppLanguage language,
     required bool active,
+    String? newPin,
   }) async {
     final worker = _users[id];
     if (worker == null || worker.isAdmin) throw const AppException(AppError.notFound);
     final name = nameEn.trim();
     if (name.isEmpty) throw const AppException(AppError.nameRequired);
     final normal = _checkMobile(mobile, exceptUserId: id);
+    if (normal != worker.mobile) {
+      if (newPin == null || !isValidPin(newPin)) throw const AppException(AppError.invalidPin);
+      _pins[id] = newPin;
+    }
     _users[id] = worker.copyWith(nameEn: name, nameGu: nameGu.trim(), mobile: normal, language: language, active: active);
     notifyListeners();
   }
@@ -610,7 +618,7 @@ class MemoryAuth extends AuthService {
   Future<AppUser> signIn({required String mobile, required String pin}) async {
     final normal = normaliseMobile(mobile);
     if (normal == null) throw const AppException(AppError.invalidMobile);
-    if (!isValidPin(pin)) throw const AppException(AppError.invalidPin);
+    if (!isValidLoginPin(pin)) throw const AppException(AppError.invalidPin);
     final user = repo.userByMobile(normal);
     if (user == null || repo.pinFor(user.id) != pin) throw const AppException(AppError.wrongLogin);
     if (!user.active) throw const AppException(AppError.loginOff);

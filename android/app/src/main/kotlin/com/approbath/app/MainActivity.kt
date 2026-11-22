@@ -1,4 +1,4 @@
-package com.appro.appro
+package com.approbath.app
 
 import io.flutter.embedding.android.FlutterActivity
 

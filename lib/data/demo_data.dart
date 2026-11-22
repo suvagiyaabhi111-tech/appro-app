@@ -12,7 +12,7 @@ class DemoLogin {
 }
 
 const demoLogins = [
-  DemoLogin('owner', '9800000001', '1111'),
+  DemoLogin('owner', '9800000001', '111111'),
   DemoLogin('ramesh', '9800000002', '2222'),
   DemoLogin('suresh', '9800000003', '3333'),
   DemoLogin('mahesh', '9800000004', '4444'),
