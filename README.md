@@ -15,6 +15,7 @@ There are two kinds of login, both with a mobile number and a PIN:
 The app keeps its records in Firebase (project `appro-c2352`), so the owner's
 phone and the workers' phones share the same jobs and counts. Changes made
 without internet are kept on the phone and sent when it is back online.
+Next: Google Play (see [Google Play](#google-play)).
 
 ## Install the test build
 
@@ -66,7 +67,8 @@ The web version serves its own copy of the Firebase JS SDK from
 ### Try-out build
 
 `flutter run --dart-define=APPRO_DEMO=true` runs the app on made-up sample
-data in the phone's memory, with these logins:
+data in the phone's memory, with these logins. In the real app the same
+logins open the same sample data (for Google Play's reviewers, see below):
 
 | Who | Mobile | PIN |
 | --- | --- | --- |
@@ -74,6 +76,57 @@ data in the phone's memory, with these logins:
 | Ramesh | 98000 00002 | 2222 |
 | Suresh | 98000 00003 | 3333 |
 | Mahesh | 98000 00004 | 4444 |
+
+## Google Play
+
+The app goes on Google Play from a personal developer account, which needs a
+closed test (at least 12 testers for 14 days in a row) before it can go public.
+
+- **App bundle:** every build also makes `APPRO-play.aab`, the file Play
+  takes. Builds from `main` publish it as the
+  [play-bundle release](../../releases/tag/play-bundle). Its version code is
+  the build's run number, so each upload is higher than the last; the version
+  name comes from `pubspec.yaml`.
+- **Signing:** Google signs the app that phones get with its own key (Play App
+  Signing, the default for new apps). The bundle is signed with
+  `android/app/test-signing.jks` as the upload key. That key is in this private
+  repository, but uploading still needs the owner's Play Console login. To use
+  a separate secret upload key later, make one, sign with it from a file kept
+  out of git, and ask Google for an upload key reset in Play Console
+  (**Test and release > App integrity**).
+- **Phones with the test APK:** the Play app has the same app ID but Google's
+  signature, so uninstall the test APK first (records are in Firebase, nothing
+  is lost; sign in again).
+- **Review login:** Google's reviewers sign in with the owner's sample login
+  (98000 00001, PIN 111111) or a worker's (98000 00002, PIN 2222). In the real
+  app these open the sample data, kept on the phone only, because no real
+  account has them; a real account with the same number and PIN would win.
+  Keep these numbers for the sample (`lib/data/demo_data.dart`).
+- **Privacy policy and account deletion:** `web/privacy.html` and
+  `web/delete-account.html`, in English (`#en`) and Gujarati (`#gu`). They are
+  published with the web version, at
+  <https://suvagiyaabhi111-tech.github.io/appro-test-web/privacy.html> and
+  <https://suvagiyaabhi111-tech.github.io/appro-test-web/delete-account.html>
+  (`lib/logic/links.dart`). The app links to both from the ⋮ menu, and to the
+  privacy policy from the sign-in screen. If the app starts keeping new
+  personal details, update both pages and Play's Data safety answers.
+- **Store pictures:** `store/` has the 512 × 512 icon, the 1024 × 500 feature
+  graphic, and phone screenshots in English and Gujarati
+  (`store/screenshots/`, made by `tool/screenshots/play_store_test.dart` and
+  `tool/store_screenshots.py`).
+
+### Deleting someone's account
+
+When someone asks (see `web/delete-account.html`), within 30 days:
+
+1. In the app, open the worker in **Workers**, tap **⋮ > Edit details**, switch
+   **Login on** off and save.
+2. In the Firebase console, **Authentication > Users**: search for their mobile
+   number and delete every account that starts with it (one per PIN they had).
+3. **Firestore Database > Data > users >** their record: set `mobile` to an
+   empty text. In **logins**, delete the records whose `userId` is theirs.
+4. Reply to say it is done. Their name stays on past jobs and pay, which are
+   business records.
 
 ## How the numbers work
 
@@ -121,7 +174,8 @@ Where things are:
 | `tool/strings.tsv` | Every text in English and Gujarati |
 | `tool/make_icons.py` | App icon, start-up logo and Play Store pictures from the logo |
 | `tool/screenshots/` | Renders the main screens with real fonts, for design review |
-| `store/` | Play Store icon and feature graphic |
+| `store/` | Play Store icon, feature graphic and screenshots |
+| `web/privacy.html`, `web/delete-account.html` | Privacy policy and account deletion pages (published with the web version) |
 
 ### Firebase
 
@@ -154,5 +208,5 @@ Do not edit the `.arb` files by hand; the build checks they match.
 ### Signing
 
 Test builds are signed with `android/app/test-signing.jks`, which is in the
-repository on purpose so updates install over each other. The Play Store upload
-key will be separate and kept out of the repository.
+repository on purpose so updates install over each other. The same key is the
+Google Play upload key for now (see [Google Play](#google-play)).

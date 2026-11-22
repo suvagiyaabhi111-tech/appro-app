@@ -4,7 +4,9 @@ import 'package:flutter/services.dart';
 import '../data/demo_data.dart';
 import '../data/repository.dart';
 import '../logic/format.dart';
+import '../logic/links.dart';
 import '../models/models.dart';
+import 'account_menu.dart';
 import 'scope.dart';
 import 'setup_screen.dart';
 import 'theme.dart';
@@ -44,12 +46,20 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _signIn() async {
     final t = context.t;
-    final auth = context.auth;
+    final scope = AppScope.of(context);
+    final language = context.lang;
     setState(() => _error = null);
     try {
-      await auth.signIn(mobile: _mobile.text, pin: _pin.text);
+      await scope.auth.signIn(mobile: _mobile.text, pin: _pin.text);
     } catch (e) {
       if (!mounted) return;
+      // A sample login that no real account has: Google Play's reviewers.
+      final openSample = scope.openSample;
+      final sample = sampleLoginFor(_mobile.text, _pin.text);
+      if (openSample != null && sample != null && e is AppException && e.error == AppError.wrongLogin) {
+        openSample(sample, language);
+        return;
+      }
       final pinError = e is AppException && e.error == AppError.invalidPin;
       setState(() => _error = pinError ? t.errLoginPin : errorText(t, e));
     }
@@ -178,6 +188,16 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ],
                     if (context.demo) ...[const SizedBox(height: 28), _DemoLogins(onPick: _fill)],
+                    const SizedBox(height: 20),
+                    Center(
+                      child: TextButton(
+                        onPressed: () => openWebPage(context, privacyPolicyUrl),
+                        child: Text(
+                          t.privacyPolicy,
+                          style: const TextStyle(color: AppColors.muted, decoration: TextDecoration.underline),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

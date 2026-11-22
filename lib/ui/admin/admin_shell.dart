@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../logic/format.dart';
 import '../../models/models.dart';
+import '../account_menu.dart';
 import '../scope.dart';
 import '../theme.dart';
 import '../view_helpers.dart';
@@ -57,7 +58,8 @@ class _AdminShellState extends State<AdminShell> {
   }
 }
 
-/// Header actions for the owner's main tabs: language switch and sign out.
+/// Header actions for the owner's main tabs: language switch and the menu
+/// (privacy policy, account deletion, sign out).
 List<Widget> ownerHeaderActions(BuildContext context) {
   final t = context.t;
   final user = context.currentUser;
@@ -73,25 +75,7 @@ List<Widget> ownerHeaderActions(BuildContext context) {
         runAction(context, () => repo.setLanguage(user.id, next));
       },
     ),
-    PopupMenuButton<String>(
-      tooltip: t.menu,
-      icon: const Icon(Icons.more_vert, color: Colors.white),
-      onSelected: (value) {
-        if (value == 'signout') context.auth.signOut();
-      },
-      itemBuilder: (context) => [
-        PopupMenuItem(
-          value: 'signout',
-          child: Row(
-            children: [
-              const Icon(Icons.logout, color: AppColors.muted),
-              const SizedBox(width: 12),
-              Text(t.signOut),
-            ],
-          ),
-        ),
-      ],
-    ),
+    const AccountMenu(),
   ];
 }
 

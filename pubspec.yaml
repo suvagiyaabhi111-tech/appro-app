@@ -3,7 +3,7 @@ description: "APPRO: stock, jobs and worker pay for APPRO Bath Accessories."
 publish_to: 'none'
 
 # version: name+code. CI overrides the code with the run number for test builds.
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.13.7
@@ -17,6 +17,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: any
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -24,6 +25,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   fake_cloud_firestore: ^4.5.0
   mock_exceptions: ^0.8.2
+  url_launcher_platform_interface: ^2.3.2
+  plugin_platform_interface: ^2.1.8
 
 flutter:
   uses-material-design: true

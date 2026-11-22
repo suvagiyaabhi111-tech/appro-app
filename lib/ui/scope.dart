@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/demo_data.dart';
 import '../data/repository.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/calculations.dart';
@@ -12,14 +13,27 @@ class LanguageController extends ValueNotifier<AppLanguage> {
 
 /// Gives every screen the data, the signed-in user and the language.
 class AppScope extends InheritedWidget {
-  const AppScope({super.key, required this.repo, required this.auth, required this.language, required this.demo, required super.child});
+  const AppScope({
+    super.key,
+    required this.repo,
+    required this.auth,
+    required this.language,
+    required this.demo,
+    this.openSample,
+    required super.child,
+  });
 
   final AppRepository repo;
   final AuthService auth;
   final LanguageController language;
 
-  /// True in the try-out build with sample data.
+  /// True with sample data: the try-out build, or a review login.
   final bool demo;
+
+  /// Opens the sample data signed in as [DemoLogin.userId], in [AppLanguage].
+  /// Only the real app has it: there, Google Play's reviewers sign in with a
+  /// sample login and never see real records.
+  final void Function(DemoLogin login, AppLanguage language)? openSample;
 
   static AppScope of(BuildContext context) {
     final scope = context.getInheritedWidgetOfExactType<AppScope>();
@@ -29,7 +43,11 @@ class AppScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(AppScope oldWidget) =>
-      repo != oldWidget.repo || auth != oldWidget.auth || language != oldWidget.language || demo != oldWidget.demo;
+      repo != oldWidget.repo ||
+      auth != oldWidget.auth ||
+      language != oldWidget.language ||
+      demo != oldWidget.demo ||
+      openSample != oldWidget.openSample;
 }
 
 /// Rebuilds its dependents whenever the data changes.

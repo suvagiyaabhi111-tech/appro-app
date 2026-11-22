@@ -17,6 +17,9 @@ demoOwner	Owner	માલિક
 demoUse	Use the login of {name}	{name}નું લૉગિન વાપરો
 switchLanguage	Change language	ભાષા બદલો
 menu	Menu	મેનુ
+privacyPolicy	Privacy policy	ગોપનીયતા નીતિ
+deleteAccount	Delete my account	મારું એકાઉન્ટ ડિલીટ કરો
+linkFailed	Couldn't open the page. Check the internet and try again.	પેજ ખૂલ્યું નહીં. ઇન્ટરનેટ તપાસીને ફરી પ્રયાસ કરો.
 back	Back	પાછા
 cancel	Cancel	રદ કરો
 save	Save	સેવ કરો

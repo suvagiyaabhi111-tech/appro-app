@@ -2,8 +2,6 @@
 // Not part of the normal test run. From the repository root:
 //   flutter test tool/screenshots/screenshots_test.dart --update-goldens
 // The pictures land in tool/screenshots/shots/ (ignored by git).
-import 'dart:io';
-
 import 'package:appro/app.dart';
 import 'package:appro/data/demo_data.dart';
 import 'package:appro/data/memory_repository.dart';
@@ -16,27 +14,16 @@ import 'package:appro/ui/admin/worker_form_screen.dart';
 import 'package:appro/ui/admin/worker_screen.dart';
 import 'package:appro/ui/worker/hand_in_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Future<void> _loadFonts() async {
-  final hind = FontLoader('HindVadodara');
-  for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
-    hind.addFont(rootBundle.load('assets/fonts/HindVadodara-$w.ttf'));
-  }
-  await hind.load();
-  await (FontLoader('Saira')..addFont(rootBundle.load('assets/fonts/Saira-Italic-Variable.ttf'))).load();
-  final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/root/sdk/flutter';
-  final icons = File('$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytesSync();
-  await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.view(icons.buffer)))).load();
-}
+import 'fonts.dart';
 
 void main() {
   final now = DateTime(2026, 11, 23, 16, 10);
   late MemoryRepository repo;
   late MemoryAuth auth;
 
-  setUpAll(_loadFonts);
+  setUpAll(loadRealFonts);
 
   Future<void> start(WidgetTester tester, {AppLanguage lang = AppLanguage.en, double height = 844}) async {
     tester.view.physicalSize = Size(390 * 2, height * 2);

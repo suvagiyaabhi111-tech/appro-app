@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'data/demo_data.dart';
+import 'data/memory_repository.dart';
 import 'data/repository.dart';
 import 'l10n/app_localizations.dart';
 import 'models/models.dart';
@@ -13,16 +15,27 @@ import 'ui/widgets.dart';
 import 'ui/worker/worker_home.dart';
 
 class ApproApp extends StatefulWidget {
-  const ApproApp({super.key, required this.repo, required this.auth, this.demo = false, this.initialLanguage = AppLanguage.gu});
+  const ApproApp({
+    super.key,
+    required this.repo,
+    required this.auth,
+    this.demo = false,
+    this.initialLanguage = AppLanguage.gu,
+    this.onOpenSample,
+  });
 
   final AppRepository repo;
   final AuthService auth;
 
-  /// The try-out build: sample data and sample logins on the sign-in screen.
+  /// Sample data: the try-out build (with the sample logins on the sign-in
+  /// screen), or a review login of the real app.
   final bool demo;
 
   /// Language of the sign-in screen. Most people signing in are workers.
   final AppLanguage initialLanguage;
+
+  /// See [AppScope.openSample].
+  final void Function(DemoLogin login, AppLanguage language)? onOpenSample;
 
   @override
   State<ApproApp> createState() => _ApproAppState();
@@ -81,6 +94,7 @@ class _ApproAppState extends State<ApproApp> {
       auth: widget.auth,
       language: _language,
       demo: widget.demo,
+      openSample: widget.onOpenSample,
       child: RepoListener(
         repo: widget.repo,
         child: AuthListener(
@@ -100,6 +114,84 @@ class _ApproAppState extends State<ApproApp> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The real app, which can also open the sample data. Google Play's
+/// reviewers get the sample logins (see README.md, "Google Play"): signing in
+/// with one opens the sample data, kept on the phone only, so they never see
+/// real records. Signing out of it comes back to the real sign-in screen.
+class ApproRoot extends StatefulWidget {
+  const ApproRoot({super.key, required this.repo, required this.auth, this.initialLanguage = AppLanguage.gu});
+
+  final AppRepository repo;
+  final AuthService auth;
+
+  /// See [ApproApp.initialLanguage].
+  final AppLanguage initialLanguage;
+
+  @override
+  State<ApproRoot> createState() => _ApproRootState();
+}
+
+class _ApproRootState extends State<ApproRoot> {
+  MemoryRepository? _sampleRepo;
+  MemoryAuth? _sampleAuth;
+
+  /// The sign-in screen's language, kept when switching.
+  late AppLanguage _language = widget.initialLanguage;
+
+  Future<void> _openSample(DemoLogin login, AppLanguage language) async {
+    final repo = demoRepository();
+    final auth = MemoryAuth(repo);
+    final user = await auth.signIn(mobile: login.mobile, pin: login.pin);
+    await repo.setLanguage(user.id, language);
+    if (!mounted || _sampleAuth != null) {
+      auth.dispose();
+      return;
+    }
+    auth.addListener(_sampleChanged);
+    setState(() {
+      _sampleRepo = repo;
+      _sampleAuth = auth;
+      _language = language;
+    });
+  }
+
+  /// Signed out of the sample data: back to the real app.
+  void _sampleChanged() {
+    final auth = _sampleAuth;
+    if (auth == null || auth.currentUser != null) return;
+    auth.removeListener(_sampleChanged);
+    setState(() {
+      _sampleRepo = null;
+      _sampleAuth = null;
+    });
+    // The sample screens let go of it while rebuilding; dispose after that.
+    WidgetsBinding.instance.addPostFrameCallback((_) => auth.dispose());
+  }
+
+  @override
+  void dispose() {
+    _sampleAuth?.removeListener(_sampleChanged);
+    _sampleAuth?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sampleRepo = _sampleRepo;
+    final sampleAuth = _sampleAuth;
+    if (sampleRepo != null && sampleAuth != null) {
+      return ApproApp(key: const ValueKey('sample'), repo: sampleRepo, auth: sampleAuth, demo: true, initialLanguage: _language);
+    }
+    return ApproApp(
+      key: const ValueKey('real'),
+      repo: widget.repo,
+      auth: widget.auth,
+      initialLanguage: _language,
+      onOpenSample: _openSample,
     );
   }
 }
