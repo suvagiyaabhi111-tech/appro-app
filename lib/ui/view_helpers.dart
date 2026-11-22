@@ -35,8 +35,6 @@ extension RepoViews on AppRepository {
 
   int waitingOfWorker(String workerId) => handIns.where((h) => h.workerId == workerId && h.isWaiting).fold(0, (sum, h) => sum + h.total);
 
-  PaySummary payOf(String workerId) => paySummary(workerId, payEntries, payments);
-
   /// Products whose recipe uses a material.
   List<Product> productsUsing(String materialId) =>
       products.where((p) => p.active && p.recipe.any((l) => l.materialId == materialId && l.amount > 0)).toList();

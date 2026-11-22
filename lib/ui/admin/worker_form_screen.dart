@@ -34,6 +34,9 @@ class _WorkerFormScreenState extends State<WorkerFormScreen> {
   bool _active = true;
   bool _loaded = false;
 
+  /// The saved mobile number when editing; a different one needs a new PIN.
+  String? _savedMobile;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -45,9 +48,18 @@ class _WorkerFormScreenState extends State<WorkerFormScreen> {
       _nameEn.text = existing.nameEn;
       _nameGu.text = existing.nameGu;
       _mobile.text = existing.mobile;
+      _savedMobile = existing.mobile;
       _language = existing.language;
       _active = existing.active;
     }
+    _mobile.addListener(_mobileChanged);
+  }
+
+  bool _mobileChangedFromSaved = false;
+
+  void _mobileChanged() {
+    final changed = _savedMobile != null && normaliseMobile(_mobile.text) != _savedMobile;
+    if (changed != _mobileChangedFromSaved) setState(() => _mobileChangedFromSaved = changed);
   }
 
   TextEditingController _rateController(String productId) => _rates.putIfAbsent(productId, TextEditingController.new);
@@ -71,6 +83,9 @@ class _WorkerFormScreenState extends State<WorkerFormScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final existingId = widget.workerId;
     if (existingId != null) {
+      final existing = repo.userById(existingId);
+      final newMobile = normaliseMobile(_mobile.text);
+      final newPin = newMobile != null && newMobile != _savedMobile ? randomPin() : null;
       final ok = await runAction(
         context,
         () => repo.updateWorker(
@@ -80,12 +95,16 @@ class _WorkerFormScreenState extends State<WorkerFormScreen> {
           mobile: _mobile.text,
           language: _language,
           active: _active,
+          newPin: newPin,
         ),
       );
-      if (ok) {
-        navigator.pop();
-        messenger.showSnackBar(SnackBar(content: Text(t.workerSaved)));
+      if (!ok || !mounted) return;
+      if (newPin != null && existing != null) {
+        final updated = existing.copyWith(nameEn: _nameEn.text.trim(), nameGu: _nameGu.text.trim(), mobile: newMobile);
+        await showLoginDetails(context, updated, newPin, title: t.newLoginTitle);
       }
+      navigator.pop();
+      messenger.showSnackBar(SnackBar(content: Text(t.workerSaved)));
       return;
     }
     final rates = <String, int>{};
@@ -170,6 +189,7 @@ class _WorkerFormScreenState extends State<WorkerFormScreen> {
               floatingLabelBehavior: FloatingLabelBehavior.never,
             ),
           ),
+          if (_mobileChangedFromSaved) ...[const SizedBox(height: 10), NoteBox(text: t.mobileNewPin, tone: NoteTone.info)],
           if (isNew) ...[
             const SizedBox(height: 16),
             FieldLabel(t.pinLabel, help: t.pinHelp),
@@ -275,14 +295,14 @@ class RateGrid extends StatelessWidget {
 }
 
 /// Shows a new login's mobile number and PIN, with a copy button.
-Future<void> showLoginDetails(BuildContext context, AppUser worker, String pin) {
+Future<void> showLoginDetails(BuildContext context, AppUser worker, String pin, {String? title}) {
   final t = context.t;
   final lang = context.lang;
   final text = t.loginDetailsText(displayMobile(worker.mobile), pin);
   return showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text(t.loginCreatedTitle),
+      title: Text(title ?? t.loginCreatedTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

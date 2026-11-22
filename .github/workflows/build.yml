@@ -1,6 +1,7 @@
-# Checks the app and builds a test APK on every push and pull request.
-# The newest APK is published as the "test-build" pre-release, so it can be
-# downloaded on a phone from the repository's Releases page.
+# Checks the app and the Firestore security rules, and builds a test APK on
+# every push and pull request. The newest APK is published as the "test-build"
+# pre-release, so it can be downloaded on a phone from the repository's
+# Releases page.
 name: Build
 
 on:
@@ -67,8 +68,40 @@ jobs:
           path: APPRO-test.apk
           retention-days: 30
 
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tool/rules-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tool/rules-test/package-lock.json
+
+      # The Firestore emulator runs on Java.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('tool/rules-test/package-lock.json') }}
+
+      - name: Get packages
+        run: npm ci
+
+      - name: Security rules work as intended
+        run: npm test
+
   publish:
-    needs: build
+    needs: [build, rules]
     # Pull requests from forks get no write access, so they only build.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
@@ -94,7 +127,7 @@ jobs:
           **To install:** open this page on your Android phone, tap **APPRO-test.apk** below, then open the download.
           If the phone asks, allow your browser to install apps. A newer test build installs over the old one.
 
-          This build has made-up demo data and keeps nothing after the app is closed.
+          This build saves to the APPRO database in Firebase, so all phones share the same records.
           NOTES
           gh release delete test-build --yes --cleanup-tag || true
           gh release create test-build APPRO-test.apk \

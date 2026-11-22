@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/demo_data.dart';
+import '../data/repository.dart';
 import '../logic/format.dart';
 import '../models/models.dart';
 import 'scope.dart';
+import 'setup_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -24,6 +26,15 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _error;
 
   @override
+  void initState() {
+    super.initState();
+    // On first use there is no owner yet: offer to set up the owner's login.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) AppScope.of(context).auth.refreshSetup();
+    });
+  }
+
+  @override
   void dispose() {
     _mobile.dispose();
     _pin.dispose();
@@ -38,7 +49,9 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await auth.signIn(mobile: _mobile.text, pin: _pin.text);
     } catch (e) {
-      if (mounted) setState(() => _error = errorText(t, e));
+      if (!mounted) return;
+      final pinError = e is AppException && e.error == AppError.invalidPin;
+      setState(() => _error = pinError ? t.errLoginPin : errorText(t, e));
     }
   }
 
@@ -126,7 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       obscureText: !_showPin,
                       keyboardType: TextInputType.number,
                       textInputAction: TextInputAction.done,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(ownerPinLength)],
                       onSubmitted: (_) => _signIn(),
                       style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: 6),
                       decoration: InputDecoration(
@@ -141,11 +154,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    if (_error != null) ...[
+                    if (_error != null || context.watchAuth.loginEnded) ...[
                       const SizedBox(height: 14),
                       Semantics(
                         liveRegion: true,
-                        child: NoteBox(text: _error!, tone: NoteTone.warning),
+                        child: NoteBox(text: _error ?? t.loginEnded, tone: NoteTone.warning),
                       ),
                     ],
                     const SizedBox(height: 22),
@@ -156,6 +169,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: AppColors.muted, fontSize: 15),
                     ),
+                    if (context.watchAuth.needsOwnerSetup) ...[
+                      const SizedBox(height: 20),
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SetupScreen())),
+                        icon: const Icon(Icons.storefront_outlined),
+                        label: Text(t.setupLink, textAlign: TextAlign.center),
+                      ),
+                    ],
                     if (context.demo) ...[const SizedBox(height: 28), _DemoLogins(onPick: _fill)],
                   ],
                 ),

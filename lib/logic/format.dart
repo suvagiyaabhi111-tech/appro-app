@@ -159,4 +159,12 @@ String displayMobile(String mobile) {
   return '${mobile.substring(0, 5)} ${mobile.substring(5)}';
 }
 
-bool isValidPin(String pin) => RegExp(r'^\d{4}$').hasMatch(pin);
+/// Workers sign in with a 4-digit PIN. The owner's login can see pay, so it
+/// uses 6 digits.
+const int workerPinLength = 4;
+const int ownerPinLength = 6;
+
+bool isValidPin(String pin, {int length = workerPinLength}) => pin.length == length && RegExp(r'^\d+$').hasMatch(pin);
+
+/// A PIN typed on the sign-in screen: a worker's or the owner's.
+bool isValidLoginPin(String pin) => isValidPin(pin) || isValidPin(pin, length: ownerPinLength);

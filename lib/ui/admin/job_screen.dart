@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../data/repository.dart';
+
 import '../../logic/calculations.dart';
 import '../../logic/format.dart';
 import '../../models/models.dart';
@@ -26,6 +28,13 @@ class _JobScreenState extends State<JobScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return RepoFocusScope(
+      focus: JobFocus(widget.jobId),
+      child: Builder(builder: _buildScreen),
+    );
+  }
+
+  Widget _buildScreen(BuildContext context) {
     final t = context.t;
     final lang = context.lang;
     final repo = context.repo;
@@ -33,7 +42,9 @@ class _JobScreenState extends State<JobScreen> {
     if (job == null) {
       return Scaffold(
         appBar: const AppHeader(),
-        body: Padding(padding: pagePadding, child: EmptyNote(t.jobNotFound)),
+        body: repo.focusLoading(JobFocus(widget.jobId))
+            ? const LoadingBody()
+            : Padding(padding: pagePadding, child: EmptyNote(t.jobNotFound)),
       );
     }
     final worker = repo.userById(job.workerId);

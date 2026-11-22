@@ -960,8 +960,57 @@ class EmptyNote extends StatelessWidget {
 /// Page padding used by every screen's list.
 const EdgeInsets pagePadding = EdgeInsets.fromLTRB(20, 8, 20, 24);
 
-/// A shorter rupee label for tight spots.
-String rupeeLabel(int paise) => rupees(paise);
+/// A spinner with "Loading…", for detail that is still arriving.
+class LoadingBody extends StatelessWidget {
+  const LoadingBody({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const CircularProgressIndicator(),
+          const SizedBox(height: 16),
+          Text(context.t.loadingData, style: const TextStyle(fontSize: 16, color: AppColors.muted)),
+        ],
+      ),
+    );
+  }
+}
+
+/// The logo on rust with a spinner, like the phone's start-up screen. Shown
+/// while a saved sign-in is checked and the first data arrives.
+class StartScreen extends StatelessWidget {
+  const StartScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: headerOverlayStyle,
+      child: Scaffold(
+        backgroundColor: AppColors.rust,
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Semantics(
+                label: 'APPRO',
+                image: true,
+                child: Image.asset('assets/images/appro_logo.png', width: 230, excludeFromSemantics: true),
+              ),
+              const SizedBox(height: 32),
+              Semantics(
+                label: context.t.loadingData,
+                child: const SizedBox(width: 28, height: 28, child: CircularProgressIndicator(color: AppColors.gold, strokeWidth: 3)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// Asks a yes/no question. Returns true when the person says yes.
 Future<bool> confirmDialog(

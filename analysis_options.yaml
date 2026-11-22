@@ -6,6 +6,7 @@ analyzer:
     - android/**
     - web/**
     - lib/l10n/app_localizations*.dart
+    - tool/rules-test/node_modules/**
 
 linter:
   rules:

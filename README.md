@@ -5,17 +5,16 @@ vendor parts, shows how many of each product the stock can make, sends jobs to
 outside workers, and records the pieces they hand back. The owner also sees
 what each worker is owed. The app is in English and Gujarati.
 
-There are two kinds of login, both with a mobile number and a 4-digit PIN:
+There are two kinds of login, both with a mobile number and a PIN:
 
-- **Owner:** stock, purchases, products and their recipes, workers, jobs, and pay.
-- **Worker:** only their own jobs and piece counts. Workers never see money.
+- **Owner** (6-digit PIN): stock, purchases, products and their recipes, workers, jobs, and pay.
+- **Worker** (4-digit PIN): only their own jobs and piece counts. Workers never see money.
 
 ## Status
 
-This is the first version. It runs on made-up demo data that lives only in
-the phone's memory, so nothing is saved when the app closes. Shared live data
-(Firebase) comes next, so the owner's phone and the workers' phones see the
-same jobs.
+The app keeps its records in Firebase (project `appro-c2352`), so the owner's
+phone and the workers' phones share the same jobs and counts. Changes made
+without internet are kept on the phone and sent when it is back online.
 
 ## Install the test build
 
@@ -26,13 +25,34 @@ Every push builds a test APK. The newest one is on the
 2. Tap **APPRO-test.apk** and open the download.
 3. If asked, allow the browser to install apps.
 
-A newer test build installs over the older one.
+A newer test build installs over the older one. The very first test build
+had a different app ID (`com.appro.appro`); uninstall it before installing a
+newer one.
 
-Demo logins:
+### First use
+
+1. In the Firebase console, open **Firestore Database > Rules**, replace
+   everything with the contents of [`firestore.rules`](firestore.rules), and
+   press **Publish**. Do this again whenever that file changes.
+2. Open the app. Until the owner exists, the sign-in screen shows **First
+   time? Set up the owner's login**. Enter the owner's name, mobile number and
+   a 6-digit PIN.
+3. Add workers in the **Workers** tab. The app suggests a 4-digit PIN for each
+   worker and shows the login details to pass on.
+
+Only one owner can be set up. If the owner forgets the PIN: in the Firebase
+console open **Firestore Database > Data > config**, delete the `owner`
+document, then set up the owner again in the app (straight away, because until
+then anyone with the app could). Workers and records stay as they are.
+
+### Try-out build
+
+`flutter run --dart-define=APPRO_DEMO=true` runs the app on made-up sample
+data in the phone's memory, with these logins:
 
 | Who | Mobile | PIN |
 | --- | --- | --- |
-| Owner (Abhishek) | 98000 00001 | 1111 |
+| Owner (Abhishek) | 98000 00001 | 111111 |
 | Ramesh | 98000 00002 | 2222 |
 | Suresh | 98000 00003 | 3333 |
 | Mahesh | 98000 00004 | 4444 |
@@ -59,6 +79,8 @@ flutter gen-l10n          # makes lib/l10n/app_localizations*.dart
 flutter analyze
 flutter test
 flutter run               # needs an Android phone or emulator
+
+cd tool/rules-test && npm ci && npm test   # checks firestore.rules; needs Java 21
 ```
 
 Where things are:
@@ -68,6 +90,8 @@ Where things are:
 | `lib/models/` | Data types: users, materials, purchases, products, jobs, hand-ins, pay |
 | `lib/logic/` | Sums (can make, material needed, pay) and number, money and date formats |
 | `lib/data/` | `AppRepository` (all reads and changes), the in-memory version, and demo data |
+| `lib/data/firebase/` | The Firestore version, sign-in with mobile + PIN, and how records are stored (`schema.dart`) |
+| `firestore.rules` | Who may read and change what in Firestore; `tool/rules-test/` checks it on the emulator |
 | `lib/ui/admin/` | Owner screens |
 | `lib/ui/worker/` | Worker screens |
 | `lib/ui/widgets.dart`, `theme.dart` | Shared pieces and APPRO colours |
@@ -75,6 +99,28 @@ Where things are:
 | `tool/make_icons.py` | App icon, start-up logo and Play Store pictures from the logo |
 | `tool/screenshots/` | Renders the main screens with real fonts, for design review |
 | `store/` | Play Store icon and feature graphic |
+
+### Firebase
+
+- **Sign-in:** each mobile number + PIN is one Firebase account
+  (`<mobile>.<PIN>@appro.invalid`). `logins/{account}` says whose account it is.
+  A new PIN or mobile number makes a new account and deletes the old
+  `logins` record, so the old PIN stops working. The owner's phone creates
+  workers' accounts through a second Firebase connection, so the owner stays
+  signed in.
+- **First use:** `config/owner` says who the owner is. Anyone may read it; while
+  it is missing, the sign-in screen offers setup, and the rules let the first
+  person create it together with their own profile and login.
+- **Free plan (Spark):** 50,000 reads a day. Phones listen only to what is
+  current: closed jobs older than 30 days are marked `archived` by the owner's
+  phone, only the latest 60 purchases load, and a job's or worker's history
+  loads only while that screen is open. Stock is kept in whole thousandths and
+  pay totals in `payTotals`, both changed with increments, so nothing needs to
+  re-read old records to add up.
+- **Rules:** money (rates, pay, prices) is only in owner-only collections. A
+  worker can read their own profile, jobs and hand-ins, change their language,
+  and hand in pieces for their own open job. Only single-field queries are
+  used, so no indexes need deploying.
 
 ### Texts
 

@@ -28,7 +28,7 @@
   "@pinLabel": {
     "description": "Login and general"
   },
-  "pinHint": "4-digit PIN",
+  "pinHint": "Your PIN",
   "@pinHint": {
     "description": "Login and general"
   },
@@ -153,6 +153,46 @@
       }
     }
   },
+  "loadingData": "Loading…",
+  "@loadingData": {
+    "description": "Login and general"
+  },
+  "setupLink": "First time? Set up the owner's login",
+  "@setupLink": {
+    "description": "Login and general"
+  },
+  "setupTitle": "Set up APPRO",
+  "@setupTitle": {
+    "description": "Login and general"
+  },
+  "setupIntro": "Create the owner's login. You will add workers and their logins from your phone afterwards.",
+  "@setupIntro": {
+    "description": "Login and general"
+  },
+  "ownerPinLabel": "Your PIN (6 digits)",
+  "@ownerPinLabel": {
+    "description": "Login and general"
+  },
+  "ownerPinHelp": "Your login shows money, so its PIN has 6 digits. Keep it to yourself.",
+  "@ownerPinHelp": {
+    "description": "Login and general"
+  },
+  "pinAgainLabel": "PIN again",
+  "@pinAgainLabel": {
+    "description": "Login and general"
+  },
+  "setupCreate": "Create my login",
+  "@setupCreate": {
+    "description": "Login and general"
+  },
+  "loginEnded": "Your login was changed or turned off. Ask the owner.",
+  "@loginEnded": {
+    "description": "Login and general"
+  },
+  "saveFailedLater": "A change could not be saved. Check it and try again.",
+  "@saveFailedLater": {
+    "description": "Login and general"
+  },
   "errWrongLogin": "Mobile number or PIN is wrong.",
   "@errWrongLogin": {
     "description": "Errors"
@@ -167,6 +207,30 @@
   },
   "errPin": "Enter a 4-digit PIN.",
   "@errPin": {
+    "description": "Errors"
+  },
+  "errLoginPin": "Enter your PIN: 4 digits, or 6 for the owner.",
+  "@errLoginPin": {
+    "description": "Errors"
+  },
+  "errOwnerPin": "Enter a 6-digit PIN.",
+  "@errOwnerPin": {
+    "description": "Errors"
+  },
+  "errPinMismatch": "The two PINs are not the same.",
+  "@errPinMismatch": {
+    "description": "Errors"
+  },
+  "errTooManyTries": "Too many tries. Wait a few minutes, then try again.",
+  "@errTooManyTries": {
+    "description": "Errors"
+  },
+  "errSetupDone": "The owner's login already exists. Sign in instead.",
+  "@errSetupDone": {
+    "description": "Errors"
+  },
+  "errDatabaseLocked": "The database isn't open yet. In Firebase, paste the security rules and press Publish, then try again.",
+  "@errDatabaseLocked": {
     "description": "Errors"
   },
   "errMobileInUse": "Another login already uses this mobile number.",
@@ -874,6 +938,14 @@
   },
   "workerSaved": "Saved.",
   "@workerSaved": {
+    "description": "Admin: worker form"
+  },
+  "mobileNewPin": "A new mobile number gets a new PIN. You will see it after saving.",
+  "@mobileNewPin": {
+    "description": "Admin: worker form"
+  },
+  "newLoginTitle": "New login details",
+  "@newLoginTitle": {
     "description": "Admin: worker form"
   },
   "ratesNoProducts": "Add products first to set pay rates.",

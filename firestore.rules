@@ -1,0 +1,173 @@
+rules_version = '2';
+
+// APPRO: who may read and change what.
+//
+// Paste this whole file into Firebase console > Firestore Database > Rules,
+// then press Publish. tool/rules-test checks it against the Firestore emulator.
+//
+// - The owner (config/owner.uid) may read and change everything.
+// - A worker signs in with their own account; logins/{account} says which
+//   person it belongs to. A worker may read their own profile, their own
+//   jobs and hand-ins, change their own language, and hand in pieces for
+//   their own open jobs. Nothing a worker can read holds money.
+// - Before the owner is set up, the first person to set up becomes the owner.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Fails (so: no) while there is no owner yet.
+    function isOwner() {
+      return signedIn() && get(/databases/$(database)/documents/config/owner).data.uid == request.auth.uid;
+    }
+
+    // The owner's first use: this same batch creates config/owner for the
+    // person signed in, and there was no owner before.
+    function settingUp() {
+      return signedIn()
+        && !exists(/databases/$(database)/documents/config/owner)
+        && getAfter(/databases/$(database)/documents/config/owner).data.uid == request.auth.uid;
+    }
+
+    // The person this account belongs to. Fails for an old account (after a
+    // new PIN or mobile number) because its logins record is deleted.
+    function me() {
+      return get(/databases/$(database)/documents/logins/$(request.auth.uid)).data.userId;
+    }
+
+    // A worker whose login is on, signed in with their current account.
+    function activeWorker() {
+      let user = get(/databases/$(database)/documents/users/$(me())).data;
+      return signedIn()
+        && user.role == 'worker'
+        && user.active == true
+        && user.authUid == request.auth.uid;
+    }
+
+    function ownJob(data) {
+      return activeWorker() && data.workerId == me();
+    }
+
+    // A worker's hand-in: only these fields, for one of their own open jobs,
+    // and not more pieces than the job still has pending.
+    function validHandIn() {
+      let d = request.resource.data;
+      let job = get(/databases/$(database)/documents/jobs/$(d.jobId)).data;
+      return activeWorker()
+        && d.keys().hasOnly(['jobId', 'workerId', 'good', 'damaged', 'status', 'enteredBy', 'createdAt', 'archived'])
+        && d.keys().hasAll(['jobId', 'workerId', 'good', 'damaged', 'status', 'enteredBy', 'createdAt', 'archived'])
+        && d.jobId is string
+        && d.workerId == me()
+        && d.enteredBy == me()
+        && d.status == 'waiting'
+        && d.archived == false
+        && d.createdAt is timestamp
+        && d.good is int && d.damaged is int
+        && d.good >= 0 && d.damaged >= 0 && d.good + d.damaged > 0
+        && job.workerId == me()
+        && job.status == 'open'
+        && d.good + d.damaged <= job.pieces - job.goodConfirmed - job.damagedConfirmed;
+    }
+
+    // ---------------------------------------------------------------- setup
+
+    match /config/owner {
+      // Anyone may check whether the owner is set up (the sign-in screen
+      // offers setup only when not).
+      allow get: if true;
+      // Created once, with the owner's profile and login in the same batch.
+      // It can never be changed or removed from the app.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'userId'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.userId is string
+        && getAfter(/databases/$(database)/documents/users/$(request.resource.data.userId)).data.role == 'admin'
+        && getAfter(/databases/$(database)/documents/users/$(request.resource.data.userId)).data.authUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/logins/$(request.auth.uid)).data.userId == request.resource.data.userId;
+    }
+
+    match /config/counters {
+      allow read, write: if isOwner() || settingUp();
+    }
+
+    // --------------------------------------------------------------- people
+
+    match /users/{userId} {
+      // A worker may read their own profile even when their login is off,
+      // so the app can tell them so.
+      allow get: if isOwner() || (signedIn() && resource.data.authUid == request.auth.uid);
+      allow list: if isOwner();
+      allow create: if isOwner()
+        || (settingUp()
+          && getAfter(/databases/$(database)/documents/config/owner).data.userId == userId
+          && request.resource.data.role == 'admin'
+          && request.resource.data.authUid == request.auth.uid);
+      // A worker may change only their own language.
+      allow update: if isOwner()
+        || (activeWorker()
+          && userId == me()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['language'])
+          && request.resource.data.language in ['en', 'gu']);
+      allow delete: if false;
+    }
+
+    match /logins/{accountId} {
+      allow get: if isOwner() || (signedIn() && accountId == request.auth.uid);
+      allow list: if isOwner();
+      allow create: if isOwner()
+        || (settingUp()
+          && accountId == request.auth.uid
+          && request.resource.data.userId == getAfter(/databases/$(database)/documents/config/owner).data.userId);
+      allow update, delete: if isOwner();
+    }
+
+    // ----------------------------------------------------- jobs and hand-ins
+
+    match /jobs/{jobId} {
+      allow read: if isOwner() || ownJob(resource.data);
+      allow write: if isOwner();
+    }
+
+    match /handIns/{handInId} {
+      allow read: if isOwner() || ownJob(resource.data);
+      allow create: if isOwner() || validHandIn();
+      allow update, delete: if isOwner();
+    }
+
+    // ----------------------------------------------- owner only (money too)
+
+    match /materials/{id} {
+      allow read, write: if isOwner();
+    }
+
+    match /purchases/{id} {
+      allow read, write: if isOwner();
+    }
+
+    match /products/{id} {
+      allow read, write: if isOwner();
+    }
+
+    match /rates/{workerId} {
+      allow read, write: if isOwner();
+    }
+
+    match /jobRates/{jobId} {
+      allow read, write: if isOwner();
+    }
+
+    match /payEntries/{id} {
+      allow read, write: if isOwner();
+    }
+
+    match /payments/{id} {
+      allow read, write: if isOwner();
+    }
+
+    match /payTotals/{workerId} {
+      allow read, write: if isOwner();
+    }
+  }
+}

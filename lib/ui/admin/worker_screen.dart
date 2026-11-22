@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../data/repository.dart';
+
 import '../../logic/format.dart';
 import '../../models/models.dart';
 import '../scope.dart';
@@ -33,42 +35,45 @@ class WorkerScreen extends StatelessWidget {
         body: Padding(padding: pagePadding, child: EmptyNote(t.errNotFound)),
       );
     }
-    return DefaultTabController(
-      length: 2,
-      initialIndex: showPay ? 1 : 0,
-      child: Scaffold(
-        appBar: AppHeader(
-          title: worker.label(lang),
-          subtitle: t.mobileShown(displayMobile(worker.mobile)),
-          actions: [
-            PopupMenuButton<String>(
-              tooltip: t.menu,
-              icon: const Icon(Icons.more_vert, color: Colors.white),
-              onSelected: (value) {
-                if (value == 'edit') {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => WorkerFormScreen(workerId: workerId)));
-                } else if (value == 'pin') {
-                  _resetPin(context, worker);
-                }
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(value: 'edit', child: Text(t.editDetails)),
-                PopupMenuItem(value: 'pin', child: Text(t.resetPin)),
+    return RepoFocusScope(
+      focus: WorkerFocus(workerId),
+      child: DefaultTabController(
+        length: 2,
+        initialIndex: showPay ? 1 : 0,
+        child: Scaffold(
+          appBar: AppHeader(
+            title: worker.label(lang),
+            subtitle: t.mobileShown(displayMobile(worker.mobile)),
+            actions: [
+              PopupMenuButton<String>(
+                tooltip: t.menu,
+                icon: const Icon(Icons.more_vert, color: Colors.white),
+                onSelected: (value) {
+                  if (value == 'edit') {
+                    Navigator.of(context).push(MaterialPageRoute(builder: (_) => WorkerFormScreen(workerId: workerId)));
+                  } else if (value == 'pin') {
+                    _resetPin(context, worker);
+                  }
+                },
+                itemBuilder: (context) => [
+                  PopupMenuItem(value: 'edit', child: Text(t.editDetails)),
+                  PopupMenuItem(value: 'pin', child: Text(t.resetPin)),
+                ],
+              ),
+            ],
+            bottom: TabBar(
+              tabs: [
+                Tab(text: t.tabJobs),
+                Tab(text: t.tabPay),
               ],
             ),
-          ],
-          bottom: TabBar(
-            tabs: [
-              Tab(text: t.tabJobs),
-              Tab(text: t.tabPay),
+          ),
+          body: TabBarView(
+            children: [
+              _JobsTab(worker: worker),
+              _PayTab(worker: worker),
             ],
           ),
-        ),
-        body: TabBarView(
-          children: [
-            _JobsTab(worker: worker),
-            _PayTab(worker: worker),
-          ],
         ),
       ),
     );
