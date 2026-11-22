@@ -1,0 +1,46 @@
+name: appro
+description: "APPRO: stock, jobs and worker pay for APPRO Bath Accessories."
+publish_to: 'none'
+
+# version: name+code. CI overrides the code with the run number for test builds.
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/images/
+
+  fonts:
+    # Hind Vadodara: Gujarati and Latin text (SIL Open Font License, see assets/fonts).
+    - family: HindVadodara
+      fonts:
+        - asset: assets/fonts/HindVadodara-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/HindVadodara-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HindVadodara-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/HindVadodara-Bold.ttf
+          weight: 700
+    # Saira italic (variable): only for the APPRO wordmark.
+    - family: Saira
+      fonts:
+        - asset: assets/fonts/Saira-Italic-Variable.ttf
+          style: italic

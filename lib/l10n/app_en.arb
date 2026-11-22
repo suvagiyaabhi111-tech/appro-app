@@ -1,0 +1,1724 @@
+{
+  "@@locale": "en",
+  "appName": "APPRO",
+  "@appName": {
+    "description": "Login and general"
+  },
+  "tagline": "STOCK AND JOB TRACKER",
+  "@tagline": {
+    "description": "Login and general"
+  },
+  "signIn": "Sign in",
+  "@signIn": {
+    "description": "Login and general"
+  },
+  "signOut": "Sign out",
+  "@signOut": {
+    "description": "Login and general"
+  },
+  "mobileLabel": "Mobile number",
+  "@mobileLabel": {
+    "description": "Login and general"
+  },
+  "mobileHint": "10-digit number",
+  "@mobileHint": {
+    "description": "Login and general"
+  },
+  "pinLabel": "PIN",
+  "@pinLabel": {
+    "description": "Login and general"
+  },
+  "pinHint": "4-digit PIN",
+  "@pinHint": {
+    "description": "Login and general"
+  },
+  "forgotPin": "Forgot your PIN? Ask the owner.",
+  "@forgotPin": {
+    "description": "Login and general"
+  },
+  "showPin": "Show PIN",
+  "@showPin": {
+    "description": "Login and general"
+  },
+  "hidePin": "Hide PIN",
+  "@hidePin": {
+    "description": "Login and general"
+  },
+  "demoTitle": "Sample data",
+  "@demoTitle": {
+    "description": "Login and general"
+  },
+  "demoBody": "Try the app with these logins. Changes are lost when the app closes.",
+  "@demoBody": {
+    "description": "Login and general"
+  },
+  "demoOwner": "Owner",
+  "@demoOwner": {
+    "description": "Login and general"
+  },
+  "demoUse": "Use the login of {name}",
+  "@demoUse": {
+    "description": "Login and general",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "switchLanguage": "Change language",
+  "@switchLanguage": {
+    "description": "Login and general"
+  },
+  "menu": "Menu",
+  "@menu": {
+    "description": "Login and general"
+  },
+  "back": "Back",
+  "@back": {
+    "description": "Login and general"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Login and general"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Login and general"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Login and general"
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Login and general"
+  },
+  "change": "Change",
+  "@change": {
+    "description": "Login and general"
+  },
+  "optional": "Optional",
+  "@optional": {
+    "description": "Login and general"
+  },
+  "decrease": "Decrease",
+  "@decrease": {
+    "description": "Login and general"
+  },
+  "increase": "Increase",
+  "@increase": {
+    "description": "Login and general"
+  },
+  "today": "Today",
+  "@today": {
+    "description": "Login and general"
+  },
+  "yesterday": "Yesterday",
+  "@yesterday": {
+    "description": "Login and general"
+  },
+  "todayAt": "Today, {time}",
+  "@todayAt": {
+    "description": "Login and general",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterdayAt": "Yesterday, {time}",
+  "@yesterdayAt": {
+    "description": "Login and general",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pcs": "{count} pcs",
+  "@pcs": {
+    "description": "Login and general",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hello": "Hello, {name}",
+  "@hello": {
+    "description": "Login and general",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errWrongLogin": "Mobile number or PIN is wrong.",
+  "@errWrongLogin": {
+    "description": "Errors"
+  },
+  "errLoginOff": "This login is turned off. Ask the owner.",
+  "@errLoginOff": {
+    "description": "Errors"
+  },
+  "errMobile": "Enter a 10-digit mobile number.",
+  "@errMobile": {
+    "description": "Errors"
+  },
+  "errPin": "Enter a 4-digit PIN.",
+  "@errPin": {
+    "description": "Errors"
+  },
+  "errMobileInUse": "Another login already uses this mobile number.",
+  "@errMobileInUse": {
+    "description": "Errors"
+  },
+  "errName": "Enter a name.",
+  "@errName": {
+    "description": "Errors"
+  },
+  "errQuantity": "Enter a number above 0.",
+  "@errQuantity": {
+    "description": "Errors"
+  },
+  "errTooMany": "Only {count} pcs are left to hand in.",
+  "@errTooMany": {
+    "description": "Errors",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "errJobClosed": "This job is already closed.",
+  "@errJobClosed": {
+    "description": "Errors"
+  },
+  "errHandInDone": "This hand-in was already handled.",
+  "@errHandInDone": {
+    "description": "Errors"
+  },
+  "errWaitingFirst": "First confirm the waiting hand-in, or mark it not received.",
+  "@errWaitingFirst": {
+    "description": "Errors"
+  },
+  "errProductLimit": "You can have up to {max} products. Turn one off to add another.",
+  "@errProductLimit": {
+    "description": "Errors",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "errNotFound": "This item no longer exists.",
+  "@errNotFound": {
+    "description": "Errors"
+  },
+  "errNoPermission": "Your login can't do this.",
+  "@errNoPermission": {
+    "description": "Errors"
+  },
+  "errNetwork": "No internet. Try again when you're online.",
+  "@errNetwork": {
+    "description": "Errors"
+  },
+  "errUnknown": "Something went wrong. Try again.",
+  "@errUnknown": {
+    "description": "Errors"
+  },
+  "errAmount": "Enter an amount above ₹0.",
+  "@errAmount": {
+    "description": "Errors"
+  },
+  "needsOk": "NEEDS YOUR OK",
+  "@needsOk": {
+    "description": "Admin: home"
+  },
+  "handedInTitle": "{name} handed in {count} pcs",
+  "@handedInTitle": {
+    "description": "Admin: home",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "handedInSub": "{product} · {good} good, {damaged} damaged",
+  "@handedInSub": {
+    "description": "Admin: home",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "good": {
+        "type": "String"
+      },
+      "damaged": {
+        "type": "String"
+      }
+    }
+  },
+  "withWorkers": "With workers",
+  "@withWorkers": {
+    "description": "Admin: home"
+  },
+  "pendingPcs": "{count} pcs pending",
+  "@pendingPcs": {
+    "description": "Admin: home",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "jobLine": "Job #{number} · {product}",
+  "@jobLine": {
+    "description": "Admin: home",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "issuedCount": "{count} issued",
+  "@issuedCount": {
+    "description": "Admin: home",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "returnedOf": "{returned} of {total} returned",
+  "@returnedOf": {
+    "description": "Admin: home",
+    "placeholders": {
+      "returned": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingWithWorkers": "No pieces are with workers right now.",
+  "@nothingWithWorkers": {
+    "description": "Admin: home"
+  },
+  "canMakeTitle": "Can make from stock",
+  "@canMakeTitle": {
+    "description": "Admin: home"
+  },
+  "allProducts": "All products",
+  "@allProducts": {
+    "description": "Admin: home"
+  },
+  "outOfStockNamed": "{material} is out of stock",
+  "@outOfStockNamed": {
+    "description": "Admin: home",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      }
+    }
+  },
+  "noRecipe": "No recipe yet",
+  "@noRecipe": {
+    "description": "Admin: home"
+  },
+  "noProductsYet": "Add your products to see how many you can make.",
+  "@noProductsYet": {
+    "description": "Admin: home"
+  },
+  "addPurchase": "Add purchase",
+  "@addPurchase": {
+    "description": "Admin: home"
+  },
+  "issueJob": "Issue job",
+  "@issueJob": {
+    "description": "Admin: home"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Admin: home"
+  },
+  "navStock": "Stock",
+  "@navStock": {
+    "description": "Admin: home"
+  },
+  "navProducts": "Products",
+  "@navProducts": {
+    "description": "Admin: home"
+  },
+  "navWorkers": "Workers",
+  "@navWorkers": {
+    "description": "Admin: home"
+  },
+  "stockTitle": "Stock",
+  "@stockTitle": {
+    "description": "Admin: stock"
+  },
+  "materialsCount": "{count} materials",
+  "@materialsCount": {
+    "description": "Admin: stock",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "materialsHeading": "Materials",
+  "@materialsHeading": {
+    "description": "Admin: stock"
+  },
+  "kindRaw": "Raw material",
+  "@kindRaw": {
+    "description": "Admin: stock"
+  },
+  "kindVendor": "Vendor part",
+  "@kindVendor": {
+    "description": "Admin: stock"
+  },
+  "usedIn": "used in {products}",
+  "@usedIn": {
+    "description": "Admin: stock",
+    "placeholders": {
+      "products": {
+        "type": "String"
+      }
+    }
+  },
+  "notUsed": "not used in a product yet",
+  "@notUsed": {
+    "description": "Admin: stock"
+  },
+  "outOfStockWarn": "Out of stock: {products} can't be made",
+  "@outOfStockWarn": {
+    "description": "Admin: stock",
+    "placeholders": {
+      "products": {
+        "type": "String"
+      }
+    }
+  },
+  "belowZeroWarn": "Below zero: add the purchase that's missing",
+  "@belowZeroWarn": {
+    "description": "Admin: stock"
+  },
+  "addMaterial": "Add a new material",
+  "@addMaterial": {
+    "description": "Admin: stock"
+  },
+  "recentPurchases": "Recent purchases",
+  "@recentPurchases": {
+    "description": "Admin: stock"
+  },
+  "noPurchases": "No purchases yet.",
+  "@noPurchases": {
+    "description": "Admin: stock"
+  },
+  "noMaterials": "Add the raw materials and parts you buy.",
+  "@noMaterials": {
+    "description": "Admin: stock"
+  },
+  "openingStock": "Opening stock",
+  "@openingStock": {
+    "description": "Admin: stock"
+  },
+  "purchaseTitle": "Add purchase",
+  "@purchaseTitle": {
+    "description": "Admin: purchase"
+  },
+  "whatBought": "What did you buy?",
+  "@whatBought": {
+    "description": "Admin: purchase"
+  },
+  "howMany": "How many?",
+  "@howMany": {
+    "description": "Admin: purchase"
+  },
+  "dateLabel": "Date",
+  "@dateLabel": {
+    "description": "Admin: purchase"
+  },
+  "vendorLabel": "Vendor",
+  "@vendorLabel": {
+    "description": "Admin: purchase"
+  },
+  "totalPrice": "Total price paid",
+  "@totalPrice": {
+    "description": "Admin: purchase"
+  },
+  "afterSaving": "After saving",
+  "@afterSaving": {
+    "description": "Admin: purchase"
+  },
+  "inStockLabel": "{material} in stock",
+  "@inStockLabel": {
+    "description": "Admin: purchase",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      }
+    }
+  },
+  "youCanMakeLabel": "{product} you can make",
+  "@youCanMakeLabel": {
+    "description": "Admin: purchase",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "savePurchase": "Save purchase",
+  "@savePurchase": {
+    "description": "Admin: purchase"
+  },
+  "purchaseSaved": "Purchase saved.",
+  "@purchaseSaved": {
+    "description": "Admin: purchase"
+  },
+  "purchaseDetails": "Purchase",
+  "@purchaseDetails": {
+    "description": "Admin: purchase"
+  },
+  "priceLabel": "Price",
+  "@priceLabel": {
+    "description": "Admin: purchase"
+  },
+  "deletePurchase": "Delete purchase",
+  "@deletePurchase": {
+    "description": "Admin: purchase"
+  },
+  "deletePurchaseQ": "Delete this purchase?",
+  "@deletePurchaseQ": {
+    "description": "Admin: purchase"
+  },
+  "stockChange": "{material} stock goes from {before} to {after}.",
+  "@stockChange": {
+    "description": "Admin: purchase",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseDeleted": "Purchase deleted.",
+  "@purchaseDeleted": {
+    "description": "Admin: purchase"
+  },
+  "needMaterialFirst": "Add a material first.",
+  "@needMaterialFirst": {
+    "description": "Admin: purchase"
+  },
+  "materialNew": "New material",
+  "@materialNew": {
+    "description": "Admin: material form"
+  },
+  "materialEdit": "Edit material",
+  "@materialEdit": {
+    "description": "Admin: material form"
+  },
+  "nameLabel": "Name",
+  "@nameLabel": {
+    "description": "Admin: material form"
+  },
+  "nameGuLabel": "Name in Gujarati",
+  "@nameGuLabel": {
+    "description": "Admin: material form"
+  },
+  "nameGuHelp": "People who use the app in Gujarati see this name.",
+  "@nameGuHelp": {
+    "description": "Admin: material form"
+  },
+  "typeLabel": "Type",
+  "@typeLabel": {
+    "description": "Admin: material form"
+  },
+  "unitLabel": "Counted in",
+  "@unitLabel": {
+    "description": "Admin: material form"
+  },
+  "unitKgName": "kg",
+  "@unitKgName": {
+    "description": "Admin: material form"
+  },
+  "unitSheetName": "sheets",
+  "@unitSheetName": {
+    "description": "Admin: material form"
+  },
+  "unitPieceName": "pieces",
+  "@unitPieceName": {
+    "description": "Admin: material form"
+  },
+  "unitLocked": "The unit can't change after saving, because recipes use it.",
+  "@unitLocked": {
+    "description": "Admin: material form"
+  },
+  "stockNow": "Stock you have now",
+  "@stockNow": {
+    "description": "Admin: material form"
+  },
+  "stockNowHelp": "Saved as an opening purchase. Leave 0 if you have none.",
+  "@stockNowHelp": {
+    "description": "Admin: material form"
+  },
+  "saveMaterial": "Save material",
+  "@saveMaterial": {
+    "description": "Admin: material form"
+  },
+  "materialSaved": "Material saved.",
+  "@materialSaved": {
+    "description": "Admin: material form"
+  },
+  "productsTitle": "Products",
+  "@productsTitle": {
+    "description": "Admin: products"
+  },
+  "productsCount": "{count} of {max}",
+  "@productsCount": {
+    "description": "Admin: products",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "productsHint": "Tap a product to set how many pieces each material makes.",
+  "@productsHint": {
+    "description": "Admin: products"
+  },
+  "runsOutFirst": "Runs out first: {material}",
+  "@runsOutFirst": {
+    "description": "Admin: products",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      }
+    }
+  },
+  "noneLeft": "{material} (none left)",
+  "@noneLeft": {
+    "description": "Admin: products",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      }
+    }
+  },
+  "canMakeShort": "can make",
+  "@canMakeShort": {
+    "description": "Admin: products"
+  },
+  "addProduct": "Add product",
+  "@addProduct": {
+    "description": "Admin: products"
+  },
+  "productOff": "Off",
+  "@productOff": {
+    "description": "Admin: products"
+  },
+  "offProducts": "Turned off",
+  "@offProducts": {
+    "description": "Admin: products"
+  },
+  "productNew": "New product",
+  "@productNew": {
+    "description": "Admin: recipe"
+  },
+  "recipeAndYield": "Recipe and yield",
+  "@recipeAndYield": {
+    "description": "Admin: recipe"
+  },
+  "recipeHint": "Change a number and the total updates.",
+  "@recipeHint": {
+    "description": "Admin: recipe"
+  },
+  "inStockShort": "In stock: {qty}",
+  "@inStockShort": {
+    "description": "Admin: recipe",
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "piecesFromOne": "Pieces from 1 {unit}",
+  "@piecesFromOne": {
+    "description": "Admin: recipe",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "neededForOne": "Needed for 1 piece",
+  "@neededForOne": {
+    "description": "Admin: recipe"
+  },
+  "lineUnused": "Not counted while this is 0",
+  "@lineUnused": {
+    "description": "Admin: recipe"
+  },
+  "runsOutFirstBadge": "Runs out first",
+  "@runsOutFirstBadge": {
+    "description": "Admin: recipe"
+  },
+  "addMaterialToProduct": "Add a material to this product",
+  "@addMaterialToProduct": {
+    "description": "Admin: recipe"
+  },
+  "removeMaterial": "Remove {material}",
+  "@removeMaterial": {
+    "description": "Admin: recipe",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      }
+    }
+  },
+  "canMakeToday": "You can make with today's stock",
+  "@canMakeToday": {
+    "description": "Admin: recipe"
+  },
+  "saveProduct": "Save product",
+  "@saveProduct": {
+    "description": "Admin: recipe"
+  },
+  "productActive": "Show this product",
+  "@productActive": {
+    "description": "Admin: recipe"
+  },
+  "productActiveHelp": "Turned-off products are hidden from jobs and counts.",
+  "@productActiveHelp": {
+    "description": "Admin: recipe"
+  },
+  "pickMaterial": "Choose a material",
+  "@pickMaterial": {
+    "description": "Admin: recipe"
+  },
+  "allMaterialsUsed": "All materials are already in this recipe.",
+  "@allMaterialsUsed": {
+    "description": "Admin: recipe"
+  },
+  "recipeEmpty": "Add the materials this product uses.",
+  "@recipeEmpty": {
+    "description": "Admin: recipe"
+  },
+  "productSaved": "Product saved.",
+  "@productSaved": {
+    "description": "Admin: recipe"
+  },
+  "workersTitle": "Workers",
+  "@workersTitle": {
+    "description": "Admin: workers"
+  },
+  "workersCount": "{count} workers",
+  "@workersCount": {
+    "description": "Admin: workers",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingAllWorkers": "Pending with all workers",
+  "@pendingAllWorkers": {
+    "description": "Admin: workers"
+  },
+  "payOwed": "Pay owed: {amount}",
+  "@payOwed": {
+    "description": "Admin: workers",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingForOk": "{count} waiting for your OK",
+  "@waitingForOk": {
+    "description": "Admin: workers",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "openJobsCount": "{count} open jobs",
+  "@openJobsCount": {
+    "description": "Admin: workers",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "issuedOn": "issued {date}",
+  "@issuedOn": {
+    "description": "Admin: workers",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingReturned": "nothing returned yet",
+  "@nothingReturned": {
+    "description": "Admin: workers"
+  },
+  "noOpenJobs": "No open jobs",
+  "@noOpenJobs": {
+    "description": "Admin: workers"
+  },
+  "addWorker": "Add worker",
+  "@addWorker": {
+    "description": "Admin: workers"
+  },
+  "noWorkers": "No workers yet. Add one to give them a login.",
+  "@noWorkers": {
+    "description": "Admin: workers"
+  },
+  "loginOff": "Login off",
+  "@loginOff": {
+    "description": "Admin: workers"
+  },
+  "addWorkerTitle": "Add worker",
+  "@addWorkerTitle": {
+    "description": "Admin: worker form"
+  },
+  "editWorkerTitle": "Edit worker",
+  "@editWorkerTitle": {
+    "description": "Admin: worker form"
+  },
+  "pinHelp": "4 digits. Tell the worker this PIN to sign in.",
+  "@pinHelp": {
+    "description": "Admin: worker form"
+  },
+  "appLanguage": "App language",
+  "@appLanguage": {
+    "description": "Admin: worker form"
+  },
+  "payPerPiece": "Pay per piece",
+  "@payPerPiece": {
+    "description": "Admin: worker form"
+  },
+  "ratesHelp": "Only you see these. You can change them any time.",
+  "@ratesHelp": {
+    "description": "Admin: worker form"
+  },
+  "workerPrivacy": "Workers see only their own jobs, in pieces. They can't see your stock, prices, pay or other workers.",
+  "@workerPrivacy": {
+    "description": "Admin: worker form"
+  },
+  "createLogin": "Create login",
+  "@createLogin": {
+    "description": "Admin: worker form"
+  },
+  "loginCreatedTitle": "Login created",
+  "@loginCreatedTitle": {
+    "description": "Admin: worker form"
+  },
+  "loginCreatedBody": "Give {name} these details to sign in:",
+  "@loginCreatedBody": {
+    "description": "Admin: worker form",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "copyDetails": "Copy",
+  "@copyDetails": {
+    "description": "Admin: worker form"
+  },
+  "copied": "Copied",
+  "@copied": {
+    "description": "Admin: worker form"
+  },
+  "loginDetailsText": "APPRO login. Mobile: {mobile} PIN: {pin}",
+  "@loginDetailsText": {
+    "description": "Admin: worker form",
+    "placeholders": {
+      "mobile": {
+        "type": "String"
+      },
+      "pin": {
+        "type": "String"
+      }
+    }
+  },
+  "loginOn": "Login on",
+  "@loginOn": {
+    "description": "Admin: worker form"
+  },
+  "loginOnHelp": "Turn off to stop this worker signing in. Their jobs stay.",
+  "@loginOnHelp": {
+    "description": "Admin: worker form"
+  },
+  "workerSaved": "Saved.",
+  "@workerSaved": {
+    "description": "Admin: worker form"
+  },
+  "ratesNoProducts": "Add products first to set pay rates.",
+  "@ratesNoProducts": {
+    "description": "Admin: worker form"
+  },
+  "tabJobs": "Jobs",
+  "@tabJobs": {
+    "description": "Admin: one worker"
+  },
+  "tabPay": "Pay",
+  "@tabPay": {
+    "description": "Admin: one worker"
+  },
+  "onlyYou": "Only you can see this",
+  "@onlyYou": {
+    "description": "Admin: one worker"
+  },
+  "owedTo": "Owed to {name}",
+  "@owedTo": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "earnedMinusPaid": "Earned {earned} − paid {paid}",
+  "@earnedMinusPaid": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "earned": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "earnedHeading": "Earned",
+  "@earnedHeading": {
+    "description": "Admin: one worker"
+  },
+  "paidHeading": "Paid",
+  "@paidHeading": {
+    "description": "Admin: one worker"
+  },
+  "paymentLabel": "Payment",
+  "@paymentLabel": {
+    "description": "Admin: one worker"
+  },
+  "noPayEntries": "Nothing earned yet.",
+  "@noPayEntries": {
+    "description": "Admin: one worker"
+  },
+  "noPayments": "No payments yet.",
+  "@noPayments": {
+    "description": "Admin: one worker"
+  },
+  "recordPayment": "Record payment",
+  "@recordPayment": {
+    "description": "Admin: one worker"
+  },
+  "amountPaid": "Amount paid",
+  "@amountPaid": {
+    "description": "Admin: one worker"
+  },
+  "noteLabel": "Note",
+  "@noteLabel": {
+    "description": "Admin: one worker"
+  },
+  "savePayment": "Save payment",
+  "@savePayment": {
+    "description": "Admin: one worker"
+  },
+  "paymentSaved": "Payment saved. {name} is owed {amount} now.",
+  "@paymentSaved": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesHeading": "{name}'s rates",
+  "@ratesHeading": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesSub": "₹ per piece · new jobs start with these",
+  "@ratesSub": {
+    "description": "Admin: one worker"
+  },
+  "saveRates": "Save rates",
+  "@saveRates": {
+    "description": "Admin: one worker"
+  },
+  "ratesSaved": "Rates saved.",
+  "@ratesSaved": {
+    "description": "Admin: one worker"
+  },
+  "noRate": "not set",
+  "@noRate": {
+    "description": "Admin: one worker"
+  },
+  "payLineGood": "{count} good × {rate}",
+  "@payLineGood": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "payLinePcs": "{count} pcs × {rate}",
+  "@payLinePcs": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "damagedNotPaid": "{count} damaged, not paid",
+  "@damagedNotPaid": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "damagedPaidNote": "includes {count} damaged",
+  "@damagedPaidNote": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "resetPin": "Reset PIN",
+  "@resetPin": {
+    "description": "Admin: one worker"
+  },
+  "newPin": "New PIN",
+  "@newPin": {
+    "description": "Admin: one worker"
+  },
+  "pinChanged": "PIN changed. Tell {name} the new PIN.",
+  "@pinChanged": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editDetails": "Edit details",
+  "@editDetails": {
+    "description": "Admin: one worker"
+  },
+  "jobsOpen": "Open jobs",
+  "@jobsOpen": {
+    "description": "Admin: one worker"
+  },
+  "jobsDone": "Completed jobs",
+  "@jobsDone": {
+    "description": "Admin: one worker"
+  },
+  "noJobsYet": "No jobs yet.",
+  "@noJobsYet": {
+    "description": "Admin: one worker"
+  },
+  "mobileShown": "Mobile {mobile}",
+  "@mobileShown": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "mobile": {
+        "type": "String"
+      }
+    }
+  },
+  "payTitle": "{name} · Pay",
+  "@payTitle": {
+    "description": "Admin: one worker",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "issueJobTitle": "Issue job",
+  "@issueJobTitle": {
+    "description": "Admin: issue job"
+  },
+  "workerLabel": "Worker",
+  "@workerLabel": {
+    "description": "Admin: issue job"
+  },
+  "productLabel": "Product",
+  "@productLabel": {
+    "description": "Admin: issue job"
+  },
+  "productCanMake": "{product} (can make {count})",
+  "@productCanMake": {
+    "description": "Admin: issue job",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "piecesToMake": "Pieces to make",
+  "@piecesToMake": {
+    "description": "Admin: issue job"
+  },
+  "notEnoughStock": "Stock is enough for only {count} pcs of {product}.",
+  "@notEnoughStock": {
+    "description": "Admin: issue job",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "workerPayPerPiece": "{name}'s pay per piece",
+  "@workerPayPerPiece": {
+    "description": "Admin: issue job",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payForJob": "{count} pcs = {amount} for this job",
+  "@payForJob": {
+    "description": "Admin: issue job",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "materialToSend": "Material to send",
+  "@materialToSend": {
+    "description": "Admin: issue job"
+  },
+  "workedOutFrom": "Worked out from the {product} recipe. You can change it.",
+  "@workedOutFrom": {
+    "description": "Admin: issue job",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "noRecipeWarn": "This product has no recipe yet, so no material is counted.",
+  "@noRecipeWarn": {
+    "description": "Admin: issue job"
+  },
+  "afterIssuing": "After issuing",
+  "@afterIssuing": {
+    "description": "Admin: issue job"
+  },
+  "stillMake": "{product} you can still make",
+  "@stillMake": {
+    "description": "Admin: issue job",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "issueButton": "Issue {count} pcs to {name}",
+  "@issueButton": {
+    "description": "Admin: issue job",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stockShortTitle": "Stock looks short",
+  "@stockShortTitle": {
+    "description": "Admin: issue job"
+  },
+  "stockShortBody": "Some material will go below zero. Issue the job anyway?",
+  "@stockShortBody": {
+    "description": "Admin: issue job"
+  },
+  "issueAnyway": "Issue anyway",
+  "@issueAnyway": {
+    "description": "Admin: issue job"
+  },
+  "jobIssued": "Job #{number} issued to {name}.",
+  "@jobIssued": {
+    "description": "Admin: issue job",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "needWorkerFirst": "Add a worker first.",
+  "@needWorkerFirst": {
+    "description": "Admin: issue job"
+  },
+  "needProductFirst": "Add a product first.",
+  "@needProductFirst": {
+    "description": "Admin: issue job"
+  },
+  "notEnough": "not enough",
+  "@notEnough": {
+    "description": "Admin: issue job"
+  },
+  "jobSub": "Job #{number} · {product} · issued {date}",
+  "@jobSub": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "product": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "issuedLabel": "Issued",
+  "@issuedLabel": {
+    "description": "Admin: one job"
+  },
+  "returnedLabel": "Returned",
+  "@returnedLabel": {
+    "description": "Admin: one job"
+  },
+  "pendingLabel": "Pending",
+  "@pendingLabel": {
+    "description": "Admin: one job"
+  },
+  "checkThenConfirm": "{when}. Check, then confirm.",
+  "@checkThenConfirm": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "goodWord": "good",
+  "@goodWord": {
+    "description": "Admin: one job"
+  },
+  "damagedWord": "damaged",
+  "@damagedWord": {
+    "description": "Admin: one job"
+  },
+  "confirmCounts": "Confirm {good} good, {damaged} damaged",
+  "@confirmCounts": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "good": {
+        "type": "String"
+      },
+      "damaged": {
+        "type": "String"
+      }
+    }
+  },
+  "changeCount": "Change count",
+  "@changeCount": {
+    "description": "Admin: one job"
+  },
+  "notReceived": "Not received",
+  "@notReceived": {
+    "description": "Admin: one job"
+  },
+  "notReceivedQ": "Mark as not received?",
+  "@notReceivedQ": {
+    "description": "Admin: one job"
+  },
+  "notReceivedBody": "These {count} pcs won't count. {name} can hand them in again.",
+  "@notReceivedBody": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmedBanner": "Confirmed: {good} good, {damaged} damaged",
+  "@confirmedBanner": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "good": {
+        "type": "String"
+      },
+      "damaged": {
+        "type": "String"
+      }
+    }
+  },
+  "workerNowShows": "{name}'s app now shows {count} pending.",
+  "@workerNowShows": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "thisJob": "This job",
+  "@thisJob": {
+    "description": "Admin: one job"
+  },
+  "closeByHand": "Close job by hand",
+  "@closeByHand": {
+    "description": "Admin: one job"
+  },
+  "closeQ": "Close job #{number}?",
+  "@closeQ": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "closeBody": "{returned} of {total} pcs came back. The other {missing} will stop showing as pending.",
+  "@closeBody": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "returned": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "closeJob": "Close job",
+  "@closeJob": {
+    "description": "Admin: one job"
+  },
+  "jobClosed": "Job closed.",
+  "@jobClosed": {
+    "description": "Admin: one job"
+  },
+  "recordReceived": "Record pieces received",
+  "@recordReceived": {
+    "description": "Admin: one job"
+  },
+  "recordReceivedHelp": "For pieces brought to you directly. They count as confirmed.",
+  "@recordReceivedHelp": {
+    "description": "Admin: one job"
+  },
+  "saveReceived": "Save pieces",
+  "@saveReceived": {
+    "description": "Admin: one job"
+  },
+  "statusWaiting": "Waiting",
+  "@statusWaiting": {
+    "description": "Admin: one job"
+  },
+  "statusConfirmed": "Confirmed",
+  "@statusConfirmed": {
+    "description": "Admin: one job"
+  },
+  "statusRejected": "Not received",
+  "@statusRejected": {
+    "description": "Admin: one job"
+  },
+  "historyReturned": "Returned {good} good, {damaged} damaged",
+  "@historyReturned": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "good": {
+        "type": "String"
+      },
+      "damaged": {
+        "type": "String"
+      }
+    }
+  },
+  "historyIssued": "Issued {count} pcs at {rate} a piece",
+  "@historyIssued": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "historyIssuedPlain": "Issued {count} pcs",
+  "@historyIssuedPlain": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sentList": "sent {list}",
+  "@sentList": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "closedByHandLine": "Closed by hand with {returned} of {total} returned",
+  "@closedByHandLine": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "returned": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "closedLine": "All {total} returned",
+  "@closedLine": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "doneChip": "Done",
+  "@doneChip": {
+    "description": "Admin: one job"
+  },
+  "payOnlyYou": "PAY · ONLY YOU SEE THIS",
+  "@payOnlyYou": {
+    "description": "Admin: one job"
+  },
+  "payDamagedToo": "Pay for the {count} damaged pieces too",
+  "@payDamagedToo": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "addedOnConfirm": "Added to {name}'s pay when you confirm.",
+  "@addedOnConfirm": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addedNowOwed": "Added. {name} is now owed {amount}.",
+  "@addedNowOwed": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "seePay": "See {name}'s pay",
+  "@seePay": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "earnedOnJob": "Earned on this job",
+  "@earnedOnJob": {
+    "description": "Admin: one job"
+  },
+  "rateForJob": "Rate for this job: {rate} a piece",
+  "@rateForJob": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "noRateForJob": "No pay rate set for this job",
+  "@noRateForJob": {
+    "description": "Admin: one job"
+  },
+  "countChanged": "Handed in as {good} good, {damaged} damaged",
+  "@countChanged": {
+    "description": "Admin: one job",
+    "placeholders": {
+      "good": {
+        "type": "String"
+      },
+      "damaged": {
+        "type": "String"
+      }
+    }
+  },
+  "enteredByOwner": "entered by you",
+  "@enteredByOwner": {
+    "description": "Admin: one job"
+  },
+  "jobNotFound": "This job no longer exists.",
+  "@jobNotFound": {
+    "description": "Admin: one job"
+  },
+  "pendingWithYou": "Pending with you",
+  "@pendingWithYou": {
+    "description": "Worker: home"
+  },
+  "openJobsHeading": "Open jobs",
+  "@openJobsHeading": {
+    "description": "Worker: home"
+  },
+  "completedJobs": "Completed jobs",
+  "@completedJobs": {
+    "description": "Worker: home"
+  },
+  "receivedOn": "Received {date}",
+  "@receivedOn": {
+    "description": "Worker: home",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "toMakeLabel": "To make",
+  "@toMakeLabel": {
+    "description": "Worker: home"
+  },
+  "materialReceived": "Material received",
+  "@materialReceived": {
+    "description": "Worker: home"
+  },
+  "historyHeading": "History",
+  "@historyHeading": {
+    "description": "Worker: home"
+  },
+  "handInButton": "Hand in finished pieces",
+  "@handInButton": {
+    "description": "Worker: home"
+  },
+  "handInRest": "Hand in the remaining {count} pcs",
+  "@handInRest": {
+    "description": "Worker: home",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingOwner": "Waiting for owner's OK",
+  "@waitingOwner": {
+    "description": "Worker: home"
+  },
+  "ownerConfirmedBanner": "Owner confirmed {count} pcs",
+  "@ownerConfirmedBanner": {
+    "description": "Worker: home",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerRejectedBanner": "Owner did not receive {count} pcs",
+  "@ownerRejectedBanner": {
+    "description": "Worker: home",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "jobReceivedEntry": "Got the job for {count} pcs",
+  "@jobReceivedEntry": {
+    "description": "Worker: home",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "noJobsWorker": "No jobs right now. The owner will add one.",
+  "@noJobsWorker": {
+    "description": "Worker: home"
+  },
+  "allHandedIn": "All pieces handed in. Waiting for the owner's OK.",
+  "@allHandedIn": {
+    "description": "Worker: home"
+  },
+  "ownerCounted": "Owner counted {good} good, {damaged} damaged",
+  "@ownerCounted": {
+    "description": "Worker: home",
+    "placeholders": {
+      "good": {
+        "type": "String"
+      },
+      "damaged": {
+        "type": "String"
+      }
+    }
+  },
+  "closedByOwner": "Closed by the owner",
+  "@closedByOwner": {
+    "description": "Worker: home"
+  },
+  "handInTitle": "Hand in finished pieces",
+  "@handInTitle": {
+    "description": "Worker: hand in"
+  },
+  "goodQuestion": "How many good pieces are ready?",
+  "@goodQuestion": {
+    "description": "Worker: hand in"
+  },
+  "allCount": "All {count}",
+  "@allCount": {
+    "description": "Worker: hand in",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "damagedQuestion": "Damaged pieces (if any)",
+  "@damagedQuestion": {
+    "description": "Worker: hand in"
+  },
+  "remainingAfter": "After this, still pending: {count} pcs",
+  "@remainingAfter": {
+    "description": "Worker: hand in",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerWillCount": "The owner will count and confirm.",
+  "@ownerWillCount": {
+    "description": "Worker: hand in"
+  },
+  "sendToOwner": "Send to owner",
+  "@sendToOwner": {
+    "description": "Worker: hand in"
+  },
+  "sentTitle": "{count} pcs sent",
+  "@sentTitle": {
+    "description": "Worker: hand in",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sentCounts": "{good} good · {damaged} damaged",
+  "@sentCounts": {
+    "description": "Worker: hand in",
+    "placeholders": {
+      "good": {
+        "type": "String"
+      },
+      "damaged": {
+        "type": "String"
+      }
+    }
+  },
+  "sentNote": "Your count updates once the owner confirms.",
+  "@sentNote": {
+    "description": "Worker: hand in"
+  },
+  "backToJobs": "Back to my jobs",
+  "@backToJobs": {
+    "description": "Worker: hand in"
+  },
+  "unitKg": "kg",
+  "@unitKg": {
+    "description": "Units"
+  },
+  "unitSheet": "sheet",
+  "@unitSheet": {
+    "description": "Units"
+  },
+  "unitSheets": "sheets",
+  "@unitSheets": {
+    "description": "Units"
+  },
+  "unitPc": "pc",
+  "@unitPc": {
+    "description": "Units"
+  },
+  "unitPcs": "pcs",
+  "@unitPcs": {
+    "description": "Units"
+  }
+}

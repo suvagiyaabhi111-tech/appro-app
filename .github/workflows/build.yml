@@ -1,0 +1,104 @@
+# Checks the app and builds a test APK on every push and pull request.
+# The newest APK is published as the "test-build" pre-release, so it can be
+# downloaded on a phone from the repository's Releases page.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Texts match tool/strings.tsv
+        run: |
+          python3 tool/gen_l10n.py
+          git diff --exit-code -- lib/l10n
+
+      - name: Make the text classes
+        run: flutter gen-l10n
+
+      - name: Code is formatted
+        run: dart format --output=none --set-exit-if-changed $(git ls-files '*.dart')
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build test APK
+        run: flutter build apk --release --build-number=${{ github.run_number }}
+
+      - name: Name the APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk APPRO-test.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: APPRO-test-${{ github.run_number }}
+          path: APPRO-test.apk
+          retention-days: 30
+
+  publish:
+    needs: build
+    # Pull requests from forks get no write access, so they only build.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: test-build-release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: APPRO-test-${{ github.run_number }}
+
+      - name: Replace the test-build pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          RUN: ${{ github.run_number }}
+        run: |
+          cat > notes.md <<NOTES
+          Test build ${RUN}, from \`${BRANCH}\` (commit ${SHA:0:7}).
+
+          **To install:** open this page on your Android phone, tap **APPRO-test.apk** below, then open the download.
+          If the phone asks, allow your browser to install apps. A newer test build installs over the old one.
+
+          This build has made-up demo data and keeps nothing after the app is closed.
+          NOTES
+          gh release delete test-build --yes --cleanup-tag || true
+          gh release create test-build APPRO-test.apk \
+            --prerelease \
+            --target "$SHA" \
+            --title "APPRO test build ${RUN}" \
+            --notes-file notes.md
